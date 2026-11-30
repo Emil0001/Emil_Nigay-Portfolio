@@ -1,53 +1,1293 @@
-html,body,#root{width:100%;height:100%;overflow:hidden}
-.experience{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 70%,#d5e9bb 0%,#b6dace 50%,#9ecdc9 100%);transition:background 1s;color:#2e463d}
-.experience.evening{background:radial-gradient(ellipse at 55% 70%,#74889c 0%,#536a88 50%,#374b73 100%)}
-.experience.inside-room{background:radial-gradient(ellipse at 50% 65%,#ece0c3,#c8c5bd 70%,#afbdb8)}
-.full-world{position:absolute;inset:0}.full-world .world-canvas-wrap{inset:0;transition:filter .3s,opacity .3s}.world-canvas-wrap[data-transitioning=true]{filter:blur(5px);opacity:.35!important}
-.atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#f4f4ce28,transparent 25%,transparent 80%,#63897920);box-shadow:inset 0 0 160px #659c8110}
-.game-header{position:absolute;top:30px;left:35px;right:35px;z-index:8;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.game-header>*{pointer-events:auto}
-.game-brand{display:flex;align-items:center;gap:12px;text-align:left;font-size:18px;letter-spacing:-.5px;font-weight:700;text-shadow:0 1px 10px #daf0d790}.brand-sigil{display:grid;place-items:center;width:43px;height:43px;border:1px solid #f8ffe078;background:#f4f7d66b;border-radius:14px;backdrop-filter:blur(15px)}.brand-sigil svg{height:28px;width:28px;transform:rotate(-12deg)}.game-brand small{display:block;font-size:12px;letter-spacing:1.8px;margin-top:5px;font-weight:500;opacity:.65}.game-header-right{display:flex;align-items:center;gap:10px}.available-pill{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1px;padding:12px 15px;background:#f2f4d285;border:1px solid #f6ffe354;border-radius:30px;margin-right:5px;backdrop-filter:blur(15px)}
-.round-ui{width:43px;height:43px;display:grid;place-items:center;background:#f8f8df9e;border:1px solid #ffffe175;backdrop-filter:blur(18px);border-radius:50%;font-size:25px;transition:background .2s,transform .2s}.round-ui:hover{background:#fff8e1;transform:translateY(-2px)}.round-ui svg{width:20px;height:20px}.menu-button{display:flex;flex-direction:column;justify-content:center;gap:5px}.menu-button span{display:block;height:1px;width:17px;background:#365344}
-.world-title{position:absolute;left:40px;top:150px;pointer-events:none;z-index:2;max-width:310px}.world-title>span:first-child{font-size:12px;font-weight:550;letter-spacing:3px;color:#4f7868}.world-title h1{font-size:68px;line-height:.94;letter-spacing:-3px;font-weight:500;margin:15px 0 18px}.world-title h1 em{font-size:78px;line-height:1.02;letter-spacing:-2.5px;color:#426a59;display:inline-block}.world-title p{font-size:14px;color:#628673}.title-coordinate{display:block;font-size:12px;letter-spacing:1.5px;margin-top:24px;color:#799588}.evening .world-title,.evening .game-brand{color:#f4efd8}.evening .world-title h1 em{color:#e5e8c3}.evening .world-title>span:first-child,.evening .world-title p,.evening .title-coordinate{color:#c7d3c7}
-.experience .landmark-label{font-size:14px;padding:9px 13px;gap:8px;border-radius:9px;background:#fffcdfed;border:1px solid #fffceb;box-shadow:0 5px 18px #31523824;color:#3b5146;backdrop-filter:blur(8px)}.experience .landmark-label small{display:block;font-size:12px;margin-top:3px;letter-spacing:.2px;color:#8d957e;font-weight:400}.experience .label-dot{width:8px;height:8px}.experience .landmark-label:hover{transform:translate(-50%,-100%) translateY(-4px);background:#fff9db}.experience .landmark-label:after{height:10px;bottom:-10px;background:#738e6566}.experience .you-label{font-size:12px;color:#52603b;padding:3px 6px;border-radius:5px;background:#fff7d3a0;letter-spacing:1px}.experience .you-label span{font-size:14px}.experience .exhibit-label{background:#faf0c9;display:none;font-size:15px}.experience .exit-label{display:none}.world-canvas-wrap[data-room] .you-label{background:#fbf0ce}
-.exploration-status{position:absolute;left:35px;bottom:115px;z-index:4;display:flex;align-items:center;gap:14px;border:1px solid #ffffdf75;border-radius:14px;background:#f8f7d68c;backdrop-filter:blur(16px);padding:14px 17px;box-shadow:0 4px 20px #31513a08}.passport-icon{font-size:31px;color:#739765;line-height:1}.exploration-status strong{font-size:22px;font-weight:500;letter-spacing:-1px;line-height:1}.exploration-status strong>span{font-size:15px;opacity:.4;letter-spacing:0}.exploration-status>div>small{display:block;font-size:12px;letter-spacing:1.2px;margin-top:5px;opacity:.6}.status-divider{width:1px;height:28px;background:#96ac872e;margin:0 2px}.spark-count{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}.spark-count>span{color:#a0873b;font-size:19px}.spark-count small{font-size:12px;color:#809478}
-.world-hint{position:absolute;bottom:125px;left:50%;transform:translateX(-50%);max-width:410px;padding:12px 14px;z-index:4;background:#fff8dfda;border:1px solid #fff8e3;border-radius:12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px #35574210;backdrop-filter:blur(16px)}.world-hint p{font-size:14px;line-height:1.6;color:#6e8065}.hint-icon{font-size:20px;color:#b6a467}.world-hint button{font-size:18px;opacity:.4;padding:4px}.world-toolbar{position:absolute;right:35px;bottom:123px;z-index:4;background:#f9f9dfb5;border:1px solid #ffffde87;border-radius:25px;backdrop-filter:blur(16px);display:flex;align-items:center;padding:5px;gap:2px}.world-toolbar button{width:34px;height:34px;border-radius:50%;font-size:20px;color:#5e785a;display:grid;place-items:center}.world-toolbar button:hover{background:#fff8dd}.world-toolbar>span{height:18px;width:1px;background:#7d956b30;margin:0 4px}
-.game-footer{position:absolute;bottom:30px;left:35px;right:35px;z-index:5;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:20px}.game-footer>*{pointer-events:auto}.movement-help{display:flex;align-items:center;gap:8px;font-size:12px;color:#4b715d}.movement-help b{font-size:12px;font-weight:600;letter-spacing:.6px;margin-right:2px}.movement-help i{width:2px;height:2px;background:#809d7e;border-radius:50%;margin:0 3px}.mouse-symbol{width:12px;height:18px;border:1px solid #668962;border-radius:7px;display:block;position:relative;margin-right:3px}.mouse-symbol:after{content:'';position:absolute;width:1px;height:5px;background:#668962;top:2px;left:4.5px}.destinations-button{display:flex;align-items:center;gap:16px;font-size:15px;background:#314e3f;color:#f6f3d7;padding:16px 22px;border-radius:35px;box-shadow:0 5px 25px #39594025;position:absolute;left:50%;transform:translateX(-50%);bottom:-5px}.destinations-button:hover{background:#476b47}.destinations-button>span:first-child{font-size:19px;color:#d0dda6}.destination-key{font-size:12px;border:1px solid #9aae7a6b;border-radius:5px;padding:4px;color:#bccb9e}.about-shortcut{display:flex;align-items:center;gap:10px;font-size:14px;color:#4b715d}.about-shortcut svg{width:14px;height:14px}.evening .movement-help,.evening .about-shortcut{color:#cfddc8}
-.room-title{position:absolute;left:38px;top:125px;z-index:4;pointer-events:none}.room-title>*{pointer-events:auto}.room-title>button:first-child{display:block;font-size:14px;padding:9px 13px;background:#fff6dfb0;border:1px solid #fff9e390;border-radius:25px;backdrop-filter:blur(10px);margin-bottom:27px}.room-title>span{font-size:12px;letter-spacing:2.1px;color:#697666}.room-title h1{font-size:45px;letter-spacing:-2px;line-height:1.1;margin:10px 0}.room-title p{font-family:'DM Serif Display',Georgia,serif;font-size:18px;font-style:italic;color:#7e8c74}.room-story{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;padding-bottom:4px;border-bottom:1px solid #7d906b70}.room-story svg{width:13px;height:13px}
-.loading-world{position:absolute;inset:0;z-index:10;background:#c7debd;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#436649;text-align:center}.loading-world>svg{width:48px;height:48px;animation:slow-spin 10s linear infinite;margin-bottom:32px}.loading-world>span{font-size:12px;letter-spacing:2.5px;opacity:.7}.loading-world h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:22px 0}.loading-line{height:2px;width:140px;background:linear-gradient(90deg,transparent,#739363,transparent);animation:loading-shimmer 1.5s ease-in-out infinite}.destination-menu{position:absolute;inset:0;background:#29433355;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:9;padding:25px}.destination-sheet{width:min(760px,100%);background:#f6f4e7;border:1px solid #ffffe0;border-radius:24px;padding:32px;box-shadow:0 25px 100px #1d372b2a;max-height:calc(100svh - 50px);overflow:auto}.destination-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.destination-heading span{font-size:12px;letter-spacing:2px;color:#929b7c}.destination-heading h2{font-size:44px;letter-spacing:-2px;font-weight:450;margin-top:8px}.destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.destination-card{padding:18px 14px 15px;background:var(--project-color);border:1px solid #fff5;border-radius:13px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;position:relative;transition:transform .2s}.destination-card:hover{transform:translateY(-5px)}.destination-number{font-size:12px;letter-spacing:.7px;color:var(--project-ink);opacity:.8;min-height:18px}.destination-card .mini-building{transform:scale(1.7);transform-origin:left center;margin:23px 0 28px 16px}.destination-card>strong{font-size:16px;font-weight:600;letter-spacing:-.3px;color:var(--project-ink);margin-bottom:5px;white-space:nowrap}.destination-card>small{font-size:12px;line-height:1.6;color:var(--project-ink);opacity:.7}.destination-action{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:12px;color:var(--project-ink);border-top:1px solid #fff6;padding-top:12px;margin-top:20px}.destination-action svg{width:14px;height:14px}.destination-links{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:27px}.destination-links>*{display:flex;align-items:center;gap:7px;font-size:14px;color:#7c8c69}.destination-links svg{width:13px;height:13px}.destination-sheet .fallback-message{margin-bottom:20px}
-.experience .detail-dialog{z-index:20}.experience .dialog-shell{box-shadow:0 25px 80px #25403630}.experience .skip-link{position:fixed;z-index:25}.experience .exhibit-label{font-weight:550}
-@keyframes loading-shimmer{50%{opacity:.3;transform:scaleX(.6)}}
-@media(min-width:1700px){.world-title{top:170px;left:55px}.world-title h1{font-size:84px}.world-title h1 em{font-size:96px}.game-header{left:50px;right:50px}.landmark-label{font-size:15px}}
-@media(max-width:1150px){.world-title{top:125px;left:28px}.world-title h1{font-size:52px}.world-title h1 em{font-size:61px}.world-title p{font-size:12px}.world-title>span:first-child{font-size:12px}.game-header{left:25px;right:25px;top:24px}.game-footer{left:25px;right:25px}.movement-help{gap:5px;font-size:12px}.movement-help b{font-size:12px}.movement-help i{margin:0 1px}.movement-help span:last-child,.movement-help i:nth-last-child(2){display:none}.exploration-status{left:25px;bottom:105px;gap:10px;padding:11px 13px}.world-toolbar{right:25px;bottom:110px}.world-hint{bottom:172px;max-width:330px}.room-title{left:28px;top:120px}.room-title h1{font-size:35px}}
-@media(max-width:700px){.game-header{top:18px;left:18px;right:18px}.game-brand{font-size:16px;gap:9px}.game-brand small{font-size:12px;letter-spacing:1.3px}.brand-sigil{width:35px;height:35px;border-radius:12px}.brand-sigil svg{width:24px;height:24px}.game-header-right{gap:7px}.round-ui{width:36px;height:36px}.available-pill{display:none}.game-header-right .round-ui:first-of-type{display:none}.world-title{top:104px;left:24px;max-width:none}.world-title h1{font-size:48px;margin:10px 0 12px;letter-spacing:-2px}.world-title h1 br{display:none}.world-title h1 em{font-size:51px;margin-left:8px;letter-spacing:-1.5px}.world-title p{font-size:14px}.world-title>span:first-child{font-size:12px;letter-spacing:2.5px}.title-coordinate{display:none}.experience .landmark-label{font-size:12px;padding:8px 9px;gap:6px}.experience .landmark-label small{display:none}.experience .label-dot{height:6px;width:6px}.experience .label-plus{font-size:14px}.exploration-status{left:18px;bottom:102px;border-radius:10px;padding:10px 12px;gap:8px}.passport-icon{font-size:24px}.exploration-status strong{font-size:19px}.exploration-status>div>small{font-size:12px;letter-spacing:.7px}.spark-count{font-size:15px}.spark-count small{font-size:12px}.world-toolbar{right:18px;bottom:107px;padding:3px}.world-toolbar button{height:29px;width:29px;font-size:18px}.world-toolbar>span{margin:0 2px}.world-hint{bottom:173px;max-width:calc(100% - 60px);width:max-content;padding:9px 11px}.world-hint p{font-size:12px}.game-footer{bottom:25px;left:18px;right:18px;height:42px}.movement-help{display:none}.destinations-button{padding:13px 18px;gap:10px;font-size:14px;left:0;transform:none;bottom:0}.destination-key{font-size:12px;padding:3px}.about-shortcut{margin-left:auto;font-size:12px;gap:6px}.about-shortcut svg{width:12px;height:12px}.destination-sheet{padding:23px;border-radius:18px}.destination-menu{padding:15px}.destination-heading h2{font-size:36px}.destination-grid{grid-template-columns:1fr 1fr;gap:10px}.destination-card{padding:14px}.destination-card .mini-building{transform:scale(1.3);margin:10px 0 17px 9px}.destination-card>strong{font-size:16px}.destination-number{font-size:12px;min-height:10px}.destination-action{margin-top:13px;padding-top:9px;font-size:12px}.destination-links{flex-wrap:wrap;padding-top:21px;gap:16px}.destination-links>*{font-size:12px}.room-title{top:82px;left:23px}.room-title>button:first-child{font-size:12px;padding:7px 10px;margin-bottom:20px}.room-title>span{font-size:12px}.room-title h1{font-size:32px;letter-spacing:-1px;margin:7px 0}.room-title p{font-size:17px}.room-story{font-size:12px;margin-top:11px}.loading-world h2{font-size:36px}.inside-room .world-hint{bottom:165px}.inside-room .exploration-status{display:none}}
-@media(max-height:650px) and (min-width:701px){.world-title{top:105px}.world-title h1{font-size:44px}.world-title h1 em{font-size:52px}.world-title p{display:none}.title-coordinate{display:none}.game-header{top:20px}.game-footer{bottom:22px}.exploration-status{bottom:90px}.world-toolbar{bottom:90px}.world-hint{bottom:95px}.room-title{top:95px}.room-title>button:first-child{margin-bottom:18px}.room-title h1{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.full-world .world-canvas-wrap{opacity:1}.world-canvas-wrap[data-transitioning=true]{filter:none;opacity:1!important}}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.experience {
+  height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 55% 70%, #d5e9bb 0%, #b6dace 50%, #9ecdc9 100%);
+  transition: background 1s;
+  color: #2e463d;
+}
+.experience.evening {
+  background: radial-gradient(ellipse at 55% 70%, #74889c 0%, #536a88 50%, #374b73 100%);
+}
+.experience.inside-room {
+  background: radial-gradient(ellipse at 50% 65%, #ece0c3, #c8c5bd 70%, #afbdb8);
+}
+.full-world {
+  position: absolute;
+  inset: 0;
+}
+.full-world .world-canvas-wrap {
+  inset: 0;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+}
+.world-canvas-wrap[data-transitioning='true'] {
+  filter: blur(5px);
+  opacity: 0.35 !important;
+}
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #f4f4ce28, transparent 25%, transparent 80%, #63897920);
+  box-shadow: inset 0 0 160px #659c8110;
+}
+.game-header {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  right: 35px;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.game-header > * {
+  pointer-events: auto;
+}
+.game-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  text-shadow: 0 1px 10px #daf0d790;
+}
+.brand-sigil {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #f8ffe078;
+  background: #f4f7d66b;
+  border-radius: 14px;
+  backdrop-filter: blur(15px);
+}
+.brand-sigil svg {
+  height: 28px;
+  width: 28px;
+  transform: rotate(-12deg);
+}
+.game-brand small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  margin-top: 5px;
+  font-weight: 500;
+  opacity: 0.65;
+}
+.game-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.available-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 12px 15px;
+  background: #f2f4d285;
+  border: 1px solid #f6ffe354;
+  border-radius: 30px;
+  margin-right: 5px;
+  backdrop-filter: blur(15px);
+}
+.round-ui {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #f8f8df9e;
+  border: 1px solid #ffffe175;
+  backdrop-filter: blur(18px);
+  border-radius: 50%;
+  font-size: 25px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.round-ui:hover {
+  background: #fff8e1;
+  transform: translateY(-2px);
+}
+.round-ui svg {
+  width: 20px;
+  height: 20px;
+}
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.menu-button span {
+  display: block;
+  height: 1px;
+  width: 17px;
+  background: #365344;
+}
+.world-title {
+  position: absolute;
+  left: 40px;
+  top: 150px;
+  pointer-events: none;
+  z-index: 2;
+  max-width: 310px;
+}
+.world-title > span:first-child {
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 3px;
+  color: #4f7868;
+}
+.world-title h1 {
+  font-size: 68px;
+  line-height: 0.94;
+  letter-spacing: -3px;
+  font-weight: 500;
+  margin: 15px 0 18px;
+}
+.world-title h1 em {
+  font-size: 78px;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  color: #426a59;
+  display: inline-block;
+}
+.world-title p {
+  font-size: 14px;
+  color: #628673;
+}
+.title-coordinate {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-top: 24px;
+  color: #799588;
+}
+.evening .world-title,
+.evening .game-brand {
+  color: #f4efd8;
+}
+.evening .world-title h1 em {
+  color: #e5e8c3;
+}
+.evening .world-title > span:first-child,
+.evening .world-title p,
+.evening .title-coordinate {
+  color: #c7d3c7;
+}
+.experience .landmark-label {
+  font-size: 14px;
+  padding: 9px 13px;
+  gap: 8px;
+  border-radius: 9px;
+  background: #fffcdfed;
+  border: 1px solid #fffceb;
+  box-shadow: 0 5px 18px #31523824;
+  color: #3b5146;
+  backdrop-filter: blur(8px);
+}
+.experience .landmark-label small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+  color: #8d957e;
+  font-weight: 400;
+}
+.experience .label-dot {
+  width: 8px;
+  height: 8px;
+}
+.experience .landmark-label:hover {
+  transform: translate(-50%, -100%) translateY(-4px);
+  background: #fff9db;
+}
+.experience .landmark-label:after {
+  height: 10px;
+  bottom: -10px;
+  background: #738e6566;
+}
+.experience .you-label {
+  font-size: 12px;
+  color: #52603b;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #fff7d3a0;
+  letter-spacing: 1px;
+}
+.experience .you-label span {
+  font-size: 14px;
+}
+.experience .exhibit-label {
+  background: #faf0c9;
+  display: none;
+  font-size: 15px;
+}
+.experience .exit-label {
+  display: none;
+}
+.world-canvas-wrap[data-room] .you-label {
+  background: #fbf0ce;
+}
+.exploration-status {
+  position: absolute;
+  left: 35px;
+  bottom: 115px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #ffffdf75;
+  border-radius: 14px;
+  background: #f8f7d68c;
+  backdrop-filter: blur(16px);
+  padding: 14px 17px;
+  box-shadow: 0 4px 20px #31513a08;
+}
+.passport-icon {
+  font-size: 31px;
+  color: #739765;
+  line-height: 1;
+}
+.exploration-status strong {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.exploration-status strong > span {
+  font-size: 15px;
+  opacity: 0.4;
+  letter-spacing: 0;
+}
+.exploration-status > div > small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+  opacity: 0.6;
+}
+.status-divider {
+  width: 1px;
+  height: 28px;
+  background: #96ac872e;
+  margin: 0 2px;
+}
+.spark-count {
+  font-size: 17px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.spark-count > span {
+  color: #a0873b;
+  font-size: 19px;
+}
+.spark-count small {
+  font-size: 12px;
+  color: #809478;
+}
+.world-hint {
+  position: absolute;
+  bottom: 125px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 410px;
+  padding: 12px 14px;
+  z-index: 4;
+  background: #fff8dfda;
+  border: 1px solid #fff8e3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #35574210;
+  backdrop-filter: blur(16px);
+}
+.world-hint p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6e8065;
+}
+.hint-icon {
+  font-size: 20px;
+  color: #b6a467;
+}
+.world-hint button {
+  font-size: 18px;
+  opacity: 0.4;
+  padding: 4px;
+}
+.world-toolbar {
+  position: absolute;
+  right: 35px;
+  bottom: 123px;
+  z-index: 4;
+  background: #f9f9dfb5;
+  border: 1px solid #ffffde87;
+  border-radius: 25px;
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 2px;
+}
+.world-toolbar button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #5e785a;
+  display: grid;
+  place-items: center;
+}
+.world-toolbar button:hover {
+  background: #fff8dd;
+}
+.world-toolbar > span {
+  height: 18px;
+  width: 1px;
+  background: #7d956b30;
+  margin: 0 4px;
+}
+.game-footer {
+  position: absolute;
+  bottom: 30px;
+  left: 35px;
+  right: 35px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 20px;
+}
+.game-footer > * {
+  pointer-events: auto;
+}
+.movement-help {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #4b715d;
+}
+.movement-help b {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  margin-right: 2px;
+}
+.movement-help i {
+  width: 2px;
+  height: 2px;
+  background: #809d7e;
+  border-radius: 50%;
+  margin: 0 3px;
+}
+.mouse-symbol {
+  width: 12px;
+  height: 18px;
+  border: 1px solid #668962;
+  border-radius: 7px;
+  display: block;
+  position: relative;
+  margin-right: 3px;
+}
+.mouse-symbol:after {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 5px;
+  background: #668962;
+  top: 2px;
+  left: 4.5px;
+}
+.destinations-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  background: #314e3f;
+  color: #f6f3d7;
+  padding: 16px 22px;
+  border-radius: 35px;
+  box-shadow: 0 5px 25px #39594025;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -5px;
+}
+.destinations-button:hover {
+  background: #476b47;
+}
+.destinations-button > span:first-child {
+  font-size: 19px;
+  color: #d0dda6;
+}
+.destination-key {
+  font-size: 12px;
+  border: 1px solid #9aae7a6b;
+  border-radius: 5px;
+  padding: 4px;
+  color: #bccb9e;
+}
+.about-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #4b715d;
+}
+.about-shortcut svg {
+  width: 14px;
+  height: 14px;
+}
+.evening .movement-help,
+.evening .about-shortcut {
+  color: #cfddc8;
+}
+.room-title {
+  position: absolute;
+  left: 38px;
+  top: 125px;
+  z-index: 4;
+  pointer-events: none;
+}
+.room-title > * {
+  pointer-events: auto;
+}
+.room-title > button:first-child {
+  display: block;
+  font-size: 14px;
+  padding: 9px 13px;
+  background: #fff6dfb0;
+  border: 1px solid #fff9e390;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 27px;
+}
+.room-title > span {
+  font-size: 12px;
+  letter-spacing: 2.1px;
+  color: #697666;
+}
+.room-title h1 {
+  font-size: 45px;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.room-title p {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #7e8c74;
+}
+.room-story {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #7d906b70;
+}
+.room-story svg {
+  width: 13px;
+  height: 13px;
+}
+.loading-world {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #c7debd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #436649;
+  text-align: center;
+}
+.loading-world > svg {
+  width: 48px;
+  height: 48px;
+  animation: slow-spin 10s linear infinite;
+  margin-bottom: 32px;
+}
+.loading-world > span {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  opacity: 0.7;
+}
+.loading-world h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  margin: 22px 0;
+}
+.loading-line {
+  height: 2px;
+  width: 140px;
+  background: linear-gradient(90deg, transparent, #739363, transparent);
+  animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+.destination-menu {
+  position: absolute;
+  inset: 0;
+  background: #29433355;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  padding: 25px;
+}
+.destination-sheet {
+  width: min(760px, 100%);
+  background: #f6f4e7;
+  border: 1px solid #ffffe0;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 25px 100px #1d372b2a;
+  max-height: calc(100svh - 50px);
+  overflow: auto;
+}
+.destination-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+.destination-heading span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #929b7c;
+}
+.destination-heading h2 {
+  font-size: 44px;
+  letter-spacing: -2px;
+  font-weight: 450;
+  margin-top: 8px;
+}
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.destination-card {
+  padding: 18px 14px 15px;
+  background: var(--project-color);
+  border: 1px solid #fff5;
+  border-radius: 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: transform 0.2s;
+}
+.destination-card:hover {
+  transform: translateY(-5px);
+}
+.destination-number {
+  font-size: 12px;
+  letter-spacing: 0.7px;
+  color: var(--project-ink);
+  opacity: 0.8;
+  min-height: 18px;
+}
+.destination-card .mini-building {
+  transform: scale(1.7);
+  transform-origin: left center;
+  margin: 23px 0 28px 16px;
+}
+.destination-card > strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--project-ink);
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+.destination-card > small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--project-ink);
+  opacity: 0.7;
+}
+.destination-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--project-ink);
+  border-top: 1px solid #fff6;
+  padding-top: 12px;
+  margin-top: 20px;
+}
+.destination-action svg {
+  width: 14px;
+  height: 14px;
+}
+.destination-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 27px;
+}
+.destination-links > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #7c8c69;
+}
+.destination-links svg {
+  width: 13px;
+  height: 13px;
+}
+.destination-sheet .fallback-message {
+  margin-bottom: 20px;
+}
+.experience .detail-dialog {
+  z-index: 20;
+}
+.experience .dialog-shell {
+  box-shadow: 0 25px 80px #25403630;
+}
+.experience .skip-link {
+  position: fixed;
+  z-index: 25;
+}
+.experience .exhibit-label {
+  font-weight: 550;
+}
+@keyframes loading-shimmer {
+  50% {
+    opacity: 0.3;
+    transform: scaleX(0.6);
+  }
+}
+@media (min-width: 1700px) {
+  .world-title {
+    top: 170px;
+    left: 55px;
+  }
+  .world-title h1 {
+    font-size: 84px;
+  }
+  .world-title h1 em {
+    font-size: 96px;
+  }
+  .game-header {
+    left: 50px;
+    right: 50px;
+  }
+  .landmark-label {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1150px) {
+  .world-title {
+    top: 125px;
+    left: 28px;
+  }
+  .world-title h1 {
+    font-size: 52px;
+  }
+  .world-title h1 em {
+    font-size: 61px;
+  }
+  .world-title p {
+    font-size: 12px;
+  }
+  .world-title > span:first-child {
+    font-size: 12px;
+  }
+  .game-header {
+    left: 25px;
+    right: 25px;
+    top: 24px;
+  }
+  .game-footer {
+    left: 25px;
+    right: 25px;
+  }
+  .movement-help {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .movement-help b {
+    font-size: 12px;
+  }
+  .movement-help i {
+    margin: 0 1px;
+  }
+  .movement-help span:last-child,
+  .movement-help i:nth-last-child(2) {
+    display: none;
+  }
+  .exploration-status {
+    left: 25px;
+    bottom: 105px;
+    gap: 10px;
+    padding: 11px 13px;
+  }
+  .world-toolbar {
+    right: 25px;
+    bottom: 110px;
+  }
+  .world-hint {
+    bottom: 172px;
+    max-width: 330px;
+  }
+  .room-title {
+    left: 28px;
+    top: 120px;
+  }
+  .room-title h1 {
+    font-size: 35px;
+  }
+}
+@media (max-width: 700px) {
+  .game-header {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+  .game-brand {
+    font-size: 16px;
+    gap: 9px;
+  }
+  .game-brand small {
+    font-size: 12px;
+    letter-spacing: 1.3px;
+  }
+  .brand-sigil {
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+  }
+  .brand-sigil svg {
+    width: 24px;
+    height: 24px;
+  }
+  .game-header-right {
+    gap: 7px;
+  }
+  .round-ui {
+    width: 36px;
+    height: 36px;
+  }
+  .available-pill {
+    display: none;
+  }
+  .game-header-right .round-ui:first-of-type {
+    display: none;
+  }
+  .world-title {
+    top: 104px;
+    left: 24px;
+    max-width: none;
+  }
+  .world-title h1 {
+    font-size: 48px;
+    margin: 10px 0 12px;
+    letter-spacing: -2px;
+  }
+  .world-title h1 br {
+    display: none;
+  }
+  .world-title h1 em {
+    font-size: 51px;
+    margin-left: 8px;
+    letter-spacing: -1.5px;
+  }
+  .world-title p {
+    font-size: 14px;
+  }
+  .world-title > span:first-child {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+  }
+  .title-coordinate {
+    display: none;
+  }
+  .experience .landmark-label {
+    font-size: 12px;
+    padding: 8px 9px;
+    gap: 6px;
+  }
+  .experience .landmark-label small {
+    display: none;
+  }
+  .experience .label-dot {
+    height: 6px;
+    width: 6px;
+  }
+  .experience .label-plus {
+    font-size: 14px;
+  }
+  .exploration-status {
+    left: 18px;
+    bottom: 102px;
+    border-radius: 10px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .passport-icon {
+    font-size: 24px;
+  }
+  .exploration-status strong {
+    font-size: 19px;
+  }
+  .exploration-status > div > small {
+    font-size: 12px;
+    letter-spacing: 0.7px;
+  }
+  .spark-count {
+    font-size: 15px;
+  }
+  .spark-count small {
+    font-size: 12px;
+  }
+  .world-toolbar {
+    right: 18px;
+    bottom: 107px;
+    padding: 3px;
+  }
+  .world-toolbar button {
+    height: 29px;
+    width: 29px;
+    font-size: 18px;
+  }
+  .world-toolbar > span {
+    margin: 0 2px;
+  }
+  .world-hint {
+    bottom: 173px;
+    max-width: calc(100% - 60px);
+    width: max-content;
+    padding: 9px 11px;
+  }
+  .world-hint p {
+    font-size: 12px;
+  }
+  .game-footer {
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    height: 42px;
+  }
+  .movement-help {
+    display: none;
+  }
+  .destinations-button {
+    padding: 13px 18px;
+    gap: 10px;
+    font-size: 14px;
+    left: 0;
+    transform: none;
+    bottom: 0;
+  }
+  .destination-key {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .about-shortcut {
+    margin-left: auto;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .about-shortcut svg {
+    width: 12px;
+    height: 12px;
+  }
+  .destination-sheet {
+    padding: 23px;
+    border-radius: 18px;
+  }
+  .destination-menu {
+    padding: 15px;
+  }
+  .destination-heading h2 {
+    font-size: 36px;
+  }
+  .destination-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .destination-card {
+    padding: 14px;
+  }
+  .destination-card .mini-building {
+    transform: scale(1.3);
+    margin: 10px 0 17px 9px;
+  }
+  .destination-card > strong {
+    font-size: 16px;
+  }
+  .destination-number {
+    font-size: 12px;
+    min-height: 10px;
+  }
+  .destination-action {
+    margin-top: 13px;
+    padding-top: 9px;
+    font-size: 12px;
+  }
+  .destination-links {
+    flex-wrap: wrap;
+    padding-top: 21px;
+    gap: 16px;
+  }
+  .destination-links > * {
+    font-size: 12px;
+  }
+  .room-title {
+    top: 82px;
+    left: 23px;
+  }
+  .room-title > button:first-child {
+    font-size: 12px;
+    padding: 7px 10px;
+    margin-bottom: 20px;
+  }
+  .room-title > span {
+    font-size: 12px;
+  }
+  .room-title h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin: 7px 0;
+  }
+  .room-title p {
+    font-size: 17px;
+  }
+  .room-story {
+    font-size: 12px;
+    margin-top: 11px;
+  }
+  .loading-world h2 {
+    font-size: 36px;
+  }
+  .inside-room .world-hint {
+    bottom: 165px;
+  }
+  .inside-room .exploration-status {
+    display: none;
+  }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+  .world-title {
+    top: 105px;
+  }
+  .world-title h1 {
+    font-size: 44px;
+  }
+  .world-title h1 em {
+    font-size: 52px;
+  }
+  .world-title p {
+    display: none;
+  }
+  .title-coordinate {
+    display: none;
+  }
+  .game-header {
+    top: 20px;
+  }
+  .game-footer {
+    bottom: 22px;
+  }
+  .exploration-status {
+    bottom: 90px;
+  }
+  .world-toolbar {
+    bottom: 90px;
+  }
+  .world-hint {
+    bottom: 95px;
+  }
+  .room-title {
+    top: 95px;
+  }
+  .room-title > button:first-child {
+    margin-bottom: 18px;
+  }
+  .room-title h1 {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .full-world .world-canvas-wrap {
+    opacity: 1;
+  }
+  .world-canvas-wrap[data-transitioning='true'] {
+    filter: none;
+    opacity: 1 !important;
+  }
+}
 
 /* Readable controls at the same world scale, including small screens. */
-.game-brand small{letter-spacing:1px;font-size:12px}.world-title p,.room-story{color:#43634e}
-.world-hint{max-width:460px}.world-hint p{font-size:15px;color:#465d3d;line-height:1.55}
-.experience .landmark-label{font-size:16px;min-height:44px}.experience .landmark-label small{font-size:12px;color:#617353}
-.experience .landmark-label:after{height:var(--leader-height,10px);bottom:calc(-1 * var(--leader-height,10px))}
-.movement-help{font-size:14px}.movement-help b{font-size:12px}.about-shortcut{font-size:14px}
-.destinations-button{font-size:16px}.destination-action{font-size:14px}.destination-card>strong{font-size:18px}
-.destination-card>small{font-size:14px}.destination-number{font-size:12px;line-height:1.6}.destination-links>*{font-size:14px}
-.destination-sheet{width:min(900px,100%)}.destination-card{min-width:0}.destination-card>strong{white-space:normal}
-.experience .you-label{font-size:11px}.available-pill{font-size:12px}.round-ui{min-height:44px;min-width:44px}
-.panel-body .project-intro{font-size:18px}.panel-body .contributions p,.about-content>p:not(.eyebrow):not(.project-intro){font-size:16px;line-height:1.8}
-.panel-nav>span{max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gallery-tabs button{height:52px;min-width:60px}
-@media(max-width:1150px){.movement-help{font-size:12px}.movement-help b{font-size:12px}.about-shortcut{max-width:190px;font-size:13px}.exploration-status{bottom:115px}.world-toolbar{bottom:119px}}
-@media(max-width:700px){
-  .game-brand small{font-size:10px;letter-spacing:.6px}.game-brand{font-size:17px}.available-pill{display:none}
-  .experience .landmark-label{font-size:14px;min-height:40px;padding:8px 10px}.experience .label-plus{font-size:14px}
-  .world-title p{font-size:14px}.exploration-status{bottom:115px;padding:10px 12px}.exploration-status>div>small{font-size:10px;letter-spacing:.4px}
-  .spark-count small{font-size:11px}.spark-count{font-size:16px}.exploration-status .status-divider,.exploration-status .spark-count{display:none}
-  .world-toolbar{bottom:116px;right:18px}.world-toolbar button{height:34px;width:30px}
-  .world-hint{bottom:190px;max-width:calc(100% - 36px);padding:11px}.world-hint p{font-size:14px}
-  .game-footer{bottom:25px}.destinations-button{font-size:15px;padding:14px 16px;gap:9px}.destination-key{font-size:12px}
-  .about-shortcut{font-size:12px;max-width:130px;line-height:1.5;text-align:right}.destination-card>strong{font-size:17px}
-  .destination-card>small{font-size:13px}.destination-action{font-size:13px}.destination-links{gap:18px}.destination-links>*{font-size:14px}
-  .room-title>button:first-child{font-size:14px;min-height:40px}.room-title>span{font-size:12px}.room-story{font-size:14px}
-  .room-title p{font-size:18px}.inside-room .world-hint{bottom:176px}.panel-nav>span{display:none}
-  .panel-body .project-intro{font-size:17px}.panel-body .contributions p{font-size:16px}.contributions h3{font-size:17px}
+.game-brand small {
+  letter-spacing: 1px;
+  font-size: 12px;
 }
-.world-toolbar button[aria-pressed=true]{color:#99577b;background:#efd5e5;border-radius:50%}
-@media(max-width:700px){.world-toolbar{bottom:105px}.exploration-status{bottom:112px}}
+.world-title p,
+.room-story {
+  color: #43634e;
+}
+.world-hint {
+  max-width: 460px;
+}
+.world-hint p {
+  font-size: 15px;
+  color: #465d3d;
+  line-height: 1.55;
+}
+.experience .landmark-label {
+  font-size: 16px;
+  min-height: 44px;
+}
+.experience .landmark-label small {
+  font-size: 12px;
+  color: #617353;
+}
+.experience .landmark-label:after {
+  height: var(--leader-height, 10px);
+  bottom: calc(-1 * var(--leader-height, 10px));
+}
+.movement-help {
+  font-size: 14px;
+}
+.movement-help b {
+  font-size: 12px;
+}
+.about-shortcut {
+  font-size: 14px;
+}
+.destinations-button {
+  font-size: 16px;
+}
+.destination-action {
+  font-size: 14px;
+}
+.destination-card > strong {
+  font-size: 18px;
+}
+.destination-card > small {
+  font-size: 14px;
+}
+.destination-number {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.destination-links > * {
+  font-size: 14px;
+}
+.destination-sheet {
+  width: min(900px, 100%);
+}
+.destination-card {
+  min-width: 0;
+}
+.destination-card > strong {
+  white-space: normal;
+}
+.experience .you-label {
+  font-size: 11px;
+}
+.available-pill {
+  font-size: 12px;
+}
+.round-ui {
+  min-height: 44px;
+  min-width: 44px;
+}
+.panel-body .project-intro {
+  font-size: 18px;
+}
+.panel-body .contributions p,
+.about-content > p:not(.eyebrow):not(.project-intro) {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.panel-nav > span {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery-tabs button {
+  height: 52px;
+  min-width: 60px;
+}
+@media (max-width: 1150px) {
+  .movement-help {
+    font-size: 12px;
+  }
+  .movement-help b {
+    font-size: 12px;
+  }
+  .about-shortcut {
+    max-width: 190px;
+    font-size: 13px;
+  }
+  .exploration-status {
+    bottom: 115px;
+  }
+  .world-toolbar {
+    bottom: 119px;
+  }
+}
+@media (max-width: 700px) {
+  .game-brand small {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .game-brand {
+    font-size: 17px;
+  }
+  .available-pill {
+    display: none;
+  }
+  .experience .landmark-label {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+  .experience .label-plus {
+    font-size: 14px;
+  }
+  .world-title p {
+    font-size: 14px;
+  }
+  .exploration-status {
+    bottom: 115px;
+    padding: 10px 12px;
+  }
+  .exploration-status > div > small {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+  .spark-count small {
+    font-size: 11px;
+  }
+  .spark-count {
+    font-size: 16px;
+  }
+  .exploration-status .status-divider,
+  .exploration-status .spark-count {
+    display: none;
+  }
+  .world-toolbar {
+    bottom: 116px;
+    right: 18px;
+  }
+  .world-toolbar button {
+    height: 34px;
+    width: 30px;
+  }
+  .world-hint {
+    bottom: 190px;
+    max-width: calc(100% - 36px);
+    padding: 11px;
+  }
+  .world-hint p {
+    font-size: 14px;
+  }
+  .game-footer {
+    bottom: 25px;
+  }
+  .destinations-button {
+    font-size: 15px;
+    padding: 14px 16px;
+    gap: 9px;
+  }
+  .destination-key {
+    font-size: 12px;
+  }
+  .about-shortcut {
+    font-size: 12px;
+    max-width: 130px;
+    line-height: 1.5;
+    text-align: right;
+  }
+  .destination-card > strong {
+    font-size: 17px;
+  }
+  .destination-card > small {
+    font-size: 13px;
+  }
+  .destination-action {
+    font-size: 13px;
+  }
+  .destination-links {
+    gap: 18px;
+  }
+  .destination-links > * {
+    font-size: 14px;
+  }
+  .room-title > button:first-child {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .room-title > span {
+    font-size: 12px;
+  }
+  .room-story {
+    font-size: 14px;
+  }
+  .room-title p {
+    font-size: 18px;
+  }
+  .inside-room .world-hint {
+    bottom: 176px;
+  }
+  .panel-nav > span {
+    display: none;
+  }
+  .panel-body .project-intro {
+    font-size: 17px;
+  }
+  .panel-body .contributions p {
+    font-size: 16px;
+  }
+  .contributions h3 {
+    font-size: 17px;
+  }
+}
+.world-toolbar button[aria-pressed='true'] {
+  color: #99577b;
+  background: #efd5e5;
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .world-toolbar {
+    bottom: 105px;
+  }
+  .exploration-status {
+    bottom: 112px;
+  }
+}

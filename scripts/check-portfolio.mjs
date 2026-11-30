@@ -1,19 +1,23 @@
-import { chromium } from '@playwright/test';
+import { launchBrowser, baseUrl } from './browser-test-utils.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 
 await mkdir('test-results', { recursive: true });
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] });
+const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(90000);
-const errors = [], requests = [];
-page.on('pageerror', e => errors.push(e.message));
-page.on('request', req => requests.push(req.url()));
+const errors = [],
+  requests = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('request', (req) => requests.push(req.url()));
 try {
-  await page.goto('http://127.0.0.1:5173/?view=portfolio', { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/?view=portfolio`, { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'I make good things.' }).waitFor();
   assert.equal(await page.locator('canvas').count(), 0);
-  assert.ok(!requests.some(url => /\/src\/World\.tsx|\/deps\/three/.test(url)), 'Direct portfolio view must not load the 3D engine');
+  assert.ok(
+    !requests.some((url) => /\/src\/World\.tsx|\/deps\/three/.test(url)),
+    'Direct portfolio view must not load the 3D engine',
+  );
   assert.equal(await page.locator('.bp-project').count(), 4);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'test-results/portfolio-desktop.png' });
@@ -24,7 +28,11 @@ try {
   await page.getByRole('button', { name: 'Preview Rinae Korean case study', exact: true }).click();
   await page.getByRole('heading', { name: 'Rinae Korean.', exact: true }).waitFor();
   await page.keyboard.press('Escape');
-  assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('bp-live-preview')), true, 'Closing a preview case study must restore keyboard focus');
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.classList.contains('bp-live-preview')),
+    true,
+    'Closing a preview case study must restore keyboard focus',
+  );
   await page.locator('.bp-map-tools').getByRole('button', { name: 'GraphQL', exact: true }).click();
   assert.equal(await page.locator('.bp-wires path.connected').count(), 1);
   assert.equal(await page.locator('.bp-node-fineteacher').getAttribute('data-related'), 'true');
@@ -32,9 +40,37 @@ try {
   await page.locator('.bp-map-tools').getByRole('button', { name: 'GraphQL', exact: true }).click();
   assert.equal(await page.locator('.bp-project').count(), 4);
   await page.getByRole('button', { name: 'Make something good', exact: true }).click();
-  await page.locator('.bp-confetti').waitFor();
+  await page.locator('.bp-confetti').waitFor({ state: 'attached' });
+  await page.locator('.bp-confetti').evaluate((el) => {
+    el.dataset.burstIdentity = 'original';
+  });
+  await page
+    .getByRole('button', { name: 'Make something good', exact: true })
+    .evaluate((button) => {
+      for (let i = 0; i < 12; i++) button.click();
+    });
+  assert.equal(await page.locator('.bp-confetti').count(), 1);
+  assert.equal(
+    await page.locator('.bp-confetti').getAttribute('data-burst-identity'),
+    'original',
+    'Repeat clicks must preserve the running effect',
+  );
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: 'test-results/portfolio-stamp-burst.png' });
   await page.waitForFunction(() => !document.querySelector('.bp-confetti'));
-  console.log('Live previews, focus restoration, skill-map connections, and the interactive stamp work.');
+  await page.getByRole('button', { name: 'Make something good', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.bp-confetti').waitFor({ state: 'attached' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.bp-confetti').waitFor({ state: 'detached' });
+  assert.equal(
+    await page.locator('.bp-stamp').evaluate((el) => el.style.getPropertyValue('--stamp-press')),
+    '',
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  console.log(
+    'Live previews, focus restoration, skill-map connections, rapid stamp clicks, keyboard activation, and live reduced-motion changes work.',
+  );
 
   await page.locator('.bp-node-rinae').focus();
   await page.keyboard.press('Enter');
@@ -45,21 +81,33 @@ try {
   await page.getByRole('button', { name: 'Follow the work', exact: true }).click();
   await page.waitForTimeout(500);
   await page.screenshot({ path: 'test-results/portfolio-work.png' });
-  await page.locator('.bp-skill-filters button').filter({ hasText: /^GraphQL/ }).click();
+  await page
+    .locator('.bp-skill-filters button')
+    .filter({ hasText: /^GraphQL/ })
+    .click();
   assert.equal(await page.locator('.bp-project').count(), 1);
   assert.match(await page.locator('.bp-project h3').innerText(), /FineTeacher/);
-  await page.locator('.bp-skill-filters button').filter({ hasText: /^Vue\.js/ }).click();
+  await page
+    .locator('.bp-skill-filters button')
+    .filter({ hasText: /^Vue\.js/ })
+    .click();
   assert.equal(await page.locator('.bp-project').count(), 1);
   assert.match(await page.locator('.bp-project h3').innerText(), /Wiki Security/);
   await page.getByRole('button', { name: 'Clear filter', exact: false }).click();
   assert.equal(await page.locator('.bp-project').count(), 4);
-  for (const [id, name] of [['rinae', 'Rinae Korean'], ['fineteacher', 'FineTeacher'], ['wiki', 'Wiki Security'], ['glotr', 'Glotr.uz']]) {
+  for (const [id, name] of [
+    ['rinae', 'Rinae Korean'],
+    ['fineteacher', 'FineTeacher'],
+    ['wiki', 'Wiki Security'],
+    ['glotr', 'Glotr.uz'],
+  ]) {
     await page.locator(`.bp-project-${id} .bp-project-bottom button`).click();
     await page.getByRole('heading', { name: name + '.', exact: true }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('view'), 'portfolio');
-    if (id !== 'rinae') await page.getByRole('button', { name: 'View screenshot 2', exact: true }).click();
+    if (id !== 'rinae')
+      await page.getByRole('button', { name: 'View screenshot 2', exact: true }).click();
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.detail-dialog').evaluate(el => el.open), false);
+    assert.equal(await page.locator('.detail-dialog').evaluate((el) => el.open), false);
   }
   console.log('Skill filters and all four shared project case studies work.');
   const fineImage = page.locator('.bp-project-fineteacher .bp-project-image img');
@@ -71,11 +119,17 @@ try {
   await page.locator('.bp-project-fineteacher .bp-project-image').focus();
   await page.keyboard.press('ArrowRight');
   assert.notEqual(await fineImage.getAttribute('src'), firstImage);
-  assert.equal(await page.locator('.detail-dialog').evaluate(el => el.open), false);
+  assert.equal(await page.locator('.detail-dialog').evaluate((el) => el.open), false);
   await page.locator('.bp-project-fineteacher .bp-project-image').hover();
   assert.equal(await page.locator('.bp-project-fineteacher .bp-floating-cursor').isVisible(), true);
-  assert.ok(await page.locator('.portfolio').evaluate(el => Number(el.style.getPropertyValue('--read-progress')) > 0));
-  console.log('Inline screenshot galleries, keyboard gallery controls, image cursor, and reading progress work.');
+  assert.ok(
+    await page
+      .locator('.portfolio')
+      .evaluate((el) => Number(el.style.getPropertyValue('--read-progress')) > 0),
+  );
+  console.log(
+    'Inline screenshot galleries, keyboard gallery controls, image cursor, and reading progress work.',
+  );
 
   await page.locator('.bp-node-rinae').click();
   await page.getByRole('heading', { name: 'Rinae Korean.', exact: true }).waitFor();
@@ -86,7 +140,10 @@ try {
   await page.getByRole('heading', { name: 'Emil Nigay', exact: true }).waitFor();
   await page.screenshot({ path: 'test-results/portfolio-resume.png' });
   await page.emulateMedia({ media: 'print' });
-  assert.equal(await page.locator('.portfolio').evaluate(el => getComputedStyle(el).display), 'none');
+  assert.equal(
+    await page.locator('.portfolio').evaluate((el) => getComputedStyle(el).display),
+    'none',
+  );
   assert.equal(await page.locator('.resume-content').isVisible(), true);
   assert.equal(await page.locator('.resume-actions').isVisible(), false);
   await page.emulateMedia({ media: 'screen' });
@@ -94,14 +151,67 @@ try {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'Copy email address', exact: true }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'emil.nigay@gmail.com');
-  console.log('Blueprint links, next-project navigation, résumé print layout, and email copying work.');
+  console.log(
+    'Project links, next-project navigation, résumé print layout, and email copying work.',
+  );
+  await page.evaluate(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', {
+      configurable: true,
+      value: async () => {
+        throw new Error('Clipboard denied in regression test');
+      },
+    });
+  });
+  await page.locator('.bp-contact-actions button').click();
+  await page.waitForFunction(() =>
+    document.querySelector('.bp-copy-status')?.textContent.includes('Please select and copy'),
+  );
+  assert.equal(await page.locator('.bp-contact-actions button').innerText(), 'Copy email address');
+  assert.match(await page.locator('.bp-copy-status').innerText(), /Please select and copy/);
+  await page.evaluate(() => {
+    delete navigator.clipboard.writeText;
+  });
+  await page
+    .locator('#bp-about')
+    .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.bp-header nav button[aria-current="location"]')?.textContent ===
+      'about',
+  );
+  await page
+    .locator('#bp-work')
+    .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.bp-header nav button[aria-current="location"]')?.textContent ===
+      'Selected work',
+  );
+
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.getByRole('button', { name: 'Portfolio overview', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.portfolio').scrollTop < 5);
     await page.screenshot({ path: `test-results/portfolio-mobile-${width}.png` });
-    assert.ok(await page.locator('.portfolio').evaluate(el => el.scrollWidth <= el.clientWidth + 1), `No horizontal overflow at ${width}px: ` + JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.portfolio *')].filter(el => el.getBoundingClientRect().right > innerWidth + 2).map(el => ({class: el.className, right: Math.round(el.getBoundingClientRect().right)})).slice(0, 12))));
-    await page.locator('.bp-header nav').getByRole('button', { name: 'Selected work', exact: true }).click();
+    assert.ok(
+      await page.locator('.portfolio').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      `No horizontal overflow at ${width}px: ` +
+        JSON.stringify(
+          await page.evaluate(() =>
+            [...document.querySelectorAll('.portfolio *')]
+              .filter((el) => el.getBoundingClientRect().right > innerWidth + 2)
+              .map((el) => ({
+                class: el.className,
+                right: Math.round(el.getBoundingClientRect().right),
+              }))
+              .slice(0, 12),
+          ),
+        ),
+    );
+    await page
+      .locator('.bp-header nav')
+      .getByRole('button', { name: 'Selected work', exact: true })
+      .click();
     await page.waitForTimeout(400);
     await page.screenshot({ path: `test-results/portfolio-mobile-work-${width}.png` });
     await page.getByRole('button', { name: 'View Rinae Korean case study', exact: true }).click();
@@ -130,6 +240,8 @@ try {
   assert.deepEqual(errors, []);
   console.log('Reduced-motion mode and zero browser errors verified.');
 } catch (error) {
-  await page.screenshot({ path: 'test-results/portfolio-failure.png' });
+  await page.screenshot({ path: 'test-results/portfolio-failure.png' }).catch(() => {});
   throw error;
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+}

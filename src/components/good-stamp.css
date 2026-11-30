@@ -1,0 +1,38 @@
+﻿.bp-good-stamp {
+  display: block;
+  position: relative;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  min-width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.portfolio .bp-hero h1 .bp-stamp {
+  --stamp-press: 0;
+  isolation: isolate;
+  transform: translateY(calc(var(--stamp-press) * 6px))
+    rotate(calc(-3deg + var(--stamp-press) * 2deg)) scale(calc(1 - var(--stamp-press) * 0.055));
+  transition: box-shadow 180ms ease;
+}
+
+.portfolio .bp-hero h1 .bp-stamp:has(.bp-good-stamp:hover) {
+  box-shadow: 7px 8px 0 #22556a;
+}
+
+.bp-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-confetti {
+    display: none;
+  }
+}

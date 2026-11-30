@@ -1,83 +1,85 @@
-# Little Elsewhere — Emil Nigay's portfolio
+﻿# Neon District — Emil Nigay
 
-A portfolio with two complementary views: an explorable 3D neighborhood and a bold, playful portfolio with an interactive project map. Both share the same verified project case studies.
+An interactive portfolio with two ways to explore the same work: a walkable 3D district and a project-focused portfolio page. Built with React, TypeScript, Three.js, and Vite.
 
 ## Run locally
 
-Requires Node.js 22.18+ (tested with Node.js 24).
+Requires Node.js 22.18+; CI uses Node.js 24.
 
 ```sh
-npm install
+npm ci
 npm run dev -- --port 5173
 ```
 
-Open http://127.0.0.1:5173.
+- World: http://127.0.0.1:5173/
+- Portfolio: http://127.0.0.1:5173/?view=portfolio
 
-Open http://127.0.0.1:5173/?view=portfolio for Portfolio mode directly. This link loads without the 3D engine or WebGL.
+The portfolio URL works without loading Three.js or creating a WebGL context. Both views support browser Back and Forward. Project dialogs can also be linked with a hash, for example `?view=portfolio#rinae`.
 
 ```sh
 npm run build
 npm run preview
 ```
 
-The production output is `dist/`. It can be hosted as a static website. No database or environment variables are needed.
+The output in `dist/` is a static website. No backend, database, or environment variables are required.
 
-## Controls
+## Interaction
 
-- **View portfolio →** in the world header opens Portfolio mode; **Back to world** returns to the island. Browser Back and Forward support both modes.
-- Portfolio mode includes an interactive connected project map, skill filters, project screenshots, roles, contributions, experience, and direct contact links.
-- Hover or focus a map project for a live preview; choose a skill below the map to light up related projects and filter the work below.
-- Project screenshot galleries can be browsed directly on the page, using their arrow buttons or Left/Right when the image is focused.
-- The GOOD stamp has a small click surprise. A reading-progress line and subtle card entrances follow your exploration; reduced-motion preferences disable the extra movement.
-- The Résumé panel has a **Print / save as PDF** action using the browser's print dialog.
+Click a street to walk, drag to orbit, and scroll to zoom. WASD and arrow keys move relative to the camera. Choosing a building routes the guide to its entrance before opening the project story. Close the story to explore the room; Escape or the exit returns outside. Sound is opt-in.
 
-- Click the ground to walk. The character finds a route around buildings.
-- Click a building or its name to walk to its door. Its project information opens automatically upon arrival; close it to explore the 3D room.
-- Drag to orbit. Scroll or use the + / − buttons to zoom.
-- WASD / arrow keys also move the character, relative to the camera.
-- Click an exhibit or the project-story button to open the full case study.
-- Click the gold exit marker, Back outside, or press Escape to leave a room.
-- Press E near an entrance to enter, or inside a room to read its project story.
-- Find five golden sparks around the island. Collecting each plants a little flower.
-- The musical-note button enables synthesized footsteps and chimes. Sound starts muted.
-- The island has approximately 68% more land than the original layout, with an outer trail. The camera follows movement gently; Island overview restores the full view.
-- Destinations offers direct navigation; About and Contact remain available throughout.
+Portfolio mode includes project previews, skill filters, screenshot galleries, contact links, and a printable résumé. The GOOD stamp uses a damped spring and gravity-driven confetti. Repeated clicks add momentum and particles to the current effect, with bounded particle storage. Reduced-motion preferences disable decorative animation.
 
-## Content and architecture
+## Structure
 
-- `src/data.ts`: identity, public links, project copy, roles, dates, and image references.
-- `src/World.tsx`: Three.js scene, procedural architecture, project-room interiors, lighting, movement, and pointer interaction.
-- `src/Garden.ts`: original tiled pavilion roof, timber details, lanterns, instanced foliage, wind, petals.
-- `src/WorldAudio.ts`: opt-in synthesized footsteps and interaction chimes.
-- `src/navigation.ts`: pathfinding, swept collision checks, keyboard sliding, and bridge height.
-- `src/world-layout.ts`: shared scenery positions and collision footprints, including room furniture.
-- `src/App.tsx`: game interface, destination navigation, modal state, and discovery progress.
-- `src/Portfolio.tsx` and `src/portfolio.css`: responsive workshop view, interactive connected project map, project modules, skill filters, and section navigation.
-- `src/Resume.tsx` and `src/resume.css`: a factual résumé view with print formatting. Portfolio mode uses oversized poster typography, colorful project panels, a connected hero map, and larger body text.
-- `src/Panels.tsx`: readable project stories, About, and Contact.
-- `src/experience.css`: full-screen game layout and responsive interface.
-- `src/styles.css`: shared UI and project-story styling.
-- `public/projects/`: real project screenshots extracted from the supplied PDF, plus a capture of Rinae's public homepage.
+| Location                                        | Responsibility                                                |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| `src/App.tsx`                                   | View/history state, shared dialogs, world navigation UI       |
+| `src/Portfolio.tsx`                             | Portfolio sections, scrolling, project filtering              |
+| `src/components/`                               | Project map, project cards, project marks, GOOD interaction   |
+| `src/effects/stamp-physics.ts`                  | Spring and confetti motion, independent of React              |
+| `src/data.ts`                                   | Project content, identity, screenshots, skill relationships   |
+| `src/World.tsx`                                 | Three.js lifecycle, camera, input, movement, projected labels |
+| `src/world/`                                    | Room construction and shared scene primitives                 |
+| `src/CyberDistrict.ts`, `src/CyberBuildings.ts` | Procedural environment and project landmarks                  |
+| `src/HoverShip.ts`, `src/JetExhaust.ts`         | Aircraft geometry and animated exhaust                        |
+| `src/navigation.ts`, `src/world-layout.ts`      | Pathfinding, collision checks, shared scenery footprints      |
+| `src/WorldAudio.ts`                             | Synthesized footsteps and chimes                              |
+| `src/Panels.tsx`, `src/Resume.tsx`              | Case studies, About, Contact, printable résumé                |
+| `tests/`, `scripts/check-*.mjs`                 | Unit and browser regression checks                            |
 
-The buildings, island, character, airship, windmill, plants, and interiors are original procedural geometry. No third-party 3D models or portfolio template are used. Typefaces are DM Sans and DM Serif Display, loaded from Google Fonts with system fallbacks.
+Shared layout lives in `styles.css`, world UI in `experience.css`, portfolio layout in `portfolio.css`, and the common visual theme in `cyberpunk.css`. The stamp owns its interaction styles in `components/good-stamp.css`.
 
-Employment dates and role names follow the newer résumé screenshot. Rinae feature descriptions follow the supplied résumé and public homepage. There are no invented business metrics or client outcomes. FineTeacher and Wiki Security have no live-project button because an exact public project URL was not supplied. The public Glotr site may differ from the historical screenshots.
+## Design decisions
 
-The résumé can be viewed and printed or saved as PDF; a separate pre-generated CV download has not been added. Exploration progress is session-only and stays available when changing modes in the same session. Screenshots of the original products retain their original languages; portfolio copy is English.
+- **React for UI, Three.js for the scene.** Frame-by-frame movement updates scene objects directly rather than setting React state every frame. React handles dialogs, navigation, and user-facing progress.
+- **A lightweight direct portfolio route.** The world is lazy-loaded. After it has loaded, switching views keeps it mounted and pauses rendering so exploration state survives.
+- **Shared navigation footprints.** Visible props and collision geometry read the same layout data. A grid-based A* search routes around obstacles; swept checks prevent movement through thin rails. Bridge height follows the same surface function used for movement.
+- **Procedural assets.** Buildings, the robot, aircraft, and room furnishings are generated from geometry. Repeated windows and scenery use instancing. This avoids an external model pipeline, at the cost of more geometry construction code.
+- **Explicit resource cleanup.** Scene geometry, materials, textures, postprocessing, input listeners, and audio are released on unmount. Late image loads dispose their textures when the scene has already been destroyed.
+- **Fallbacks and motion preferences.** Failed WebGL initialization exposes readable project stories. Hidden tabs and modal dialogs pause world rendering. Particle animation stops on unmount, when the tab is hidden, or when reduced motion is enabled.
 
 ## Validation
 
 ```sh
-npm test
-npm run test:browser
-node scripts/check-collisions.mjs
-node scripts/check-portfolio.mjs
+npm run check           # formatting, unit tests, TypeScript, production build
+npm run format          # format source files
 ```
 
-Browser checks expect the development server at port 5173 and Google Chrome at the standard Windows installation path. They exercise mouse and keyboard movement, all four room-entry flows, project galleries, contact copying, mobile layout, reduced-motion mode, and the non-WebGL fallback. Screenshots are saved to `test-results/`.
+Browser checks require a running development server and Chromium:
 
-The world is lazy-loaded; opening Portfolio mode directly does not request Three.js. After the world has loaded, switching modes keeps it mounted and pauses rendering, preserving the island's state. Geometry, textures, listeners, and renderer resources are disposed on unmount. Rendering also pauses in hidden tabs and behind modal interfaces. Shadow updates are throttled while walking. Reduced-motion preferences disable ambient animation and camera damping.
+```sh
+npx playwright install chromium
+npm run test:portfolio
+npm run test:browser
+npm run test:collisions
+```
 
-## Next production steps
+The scripts prefer Playwright's Chromium and fall back to installed Chrome. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use another Chromium executable, or `PORTFOLIO_BASE_URL` to test another local server. Screenshots go to the ignored `test-results/` directory.
 
-Review the wording and employment dates, add a downloadable current résumé, choose a domain, and test the scene on the specific mobile devices you want to support. No site has been published or connected to an external service.
+Unit tests cover collision boundaries, entrance and collectible reachability, bridge movement, frame-rate-independent effect motion, repeat-click bounds, and project asset integrity. Browser checks cover portfolio interactions, keyboard and mouse navigation, all four rooms, mobile layouts, dialogs, print styles, reduced motion, and the WebGL fallback. GitHub Actions runs `npm run check` on pushes and pull requests.
+
+## Limits and next steps
+
+The 3D view is the heavier experience and still needs performance profiling on physical mobile devices. Its Three.js chunk is loaded only when entering the world. Automated viewport checks do not replace device testing.
+
+Project screenshots show the original products, including their original languages. The portfolio copy is English. Client work is presented as case studies, not as source code. A résumé can be printed or saved as PDF; there is no separate pre-generated CV download. Exploration progress lasts for the current session.
