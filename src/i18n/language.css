@@ -1,0 +1,221 @@
+.language-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #47667e;
+  background: #0c1829;
+}
+.language-switch button {
+  padding: 8px 9px;
+  color: #a9bed7;
+  font:
+    700 12px/1.2 'DM Sans',
+    sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.language-switch button[aria-pressed='true'] {
+  background: #51f6ef;
+  color: #071220;
+}
+.language-switch button:focus-visible {
+  outline: 2px solid #e9fc7a;
+  outline-offset: 2px;
+}
+.bp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+html[lang='ko'] body,
+html[lang='ko'] .portfolio,
+html[lang='ko'] .resume-content,
+html[lang='ko'] .portfolio h1,
+html[lang='ko'] .portfolio h2,
+html[lang='ko'] .portfolio h3,
+html[lang='ko'] .portfolio h1 em,
+html[lang='ko'] .portfolio h2 em,
+html[lang='ko'] .world-title h1,
+html[lang='ko'] .world-title h1 em,
+html[lang='ko'] .room-title h1,
+html[lang='ko'] .panel-body h2,
+html[lang='ko'] .about-stamp,
+html[lang='ko'] .loading-world h2 {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+html[lang='ko'] .portfolio p,
+html[lang='ko'] .panel-body p,
+html[lang='ko'] .resume-content p,
+html[lang='ko'] .resume-content li {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+html[lang='ko'] .portfolio h1,
+html[lang='ko'] .portfolio h2,
+html[lang='ko'] .portfolio h3,
+html[lang='ko'] .panel-body h2 {
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+  line-height: 1.18;
+}
+html[lang='ko'] .portfolio .bp-hero h1 {
+  font-size: clamp(66px, 6.4vw, 110px);
+}
+html[lang='ko'] .portfolio .bp-hero h1 em {
+  letter-spacing: -0.045em;
+}
+html[lang='ko'] .bp-hero-description {
+  max-width: 540px;
+}
+html[lang='ko'] .bp-kicker,
+html[lang='ko'] .bp-section-index,
+html[lang='ko'] .bp-module-bar,
+html[lang='ko'] .bp-hero-footnote {
+  letter-spacing: 0.025em;
+}
+html[lang='ko'] .world-title h1 {
+  font-size: clamp(48px, 5.6vw, 76px);
+}
+html[lang='ko'] .world-title h1 em {
+  font-size: 0.64em;
+  letter-spacing: -0.04em;
+}
+html[lang='ko'] .bp-map .bp-project-node strong {
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+html[lang='ko'] .bp-center-node small {
+  line-height: 1.7;
+}
+html[lang='ko'] .bp-node-coordinate {
+  letter-spacing: 0.02em;
+}
+html[lang='ko'] .bp-job-role {
+  line-height: 1.6;
+}
+html[lang='ko'] .bp-contact h2 {
+  font-size: clamp(40px, 4.8vw, 70px);
+}
+html[lang='ko'] .panel-body.contact-content h2 {
+  font-size: clamp(40px, 5vw, 66px);
+}
+html[lang='ko'] .bp-experience .bp-job-name {
+  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+}
+
+@media (max-width: 1100px) {
+  .bp-header {
+    gap: 14px;
+  }
+  .bp-header-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .game-header-right .language-switch {
+    position: absolute;
+    right: 0;
+    top: 49px;
+  }
+  .language-switch button {
+    font-size: 11px;
+    padding: 7px 7px;
+  }
+  .portfolio .bp-header {
+    gap: 9px;
+  }
+  .bp-header-actions {
+    margin-left: auto;
+    gap: 7px;
+  }
+  .bp-world-link .bp-world-text {
+    display: none;
+  }
+  .portfolio .bp-header-actions .bp-world-link {
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  html[lang='ko'] .portfolio .bp-hero h1 {
+    font-size: clamp(60px, 16vw, 88px);
+  }
+  html[lang='ko'] .bp-hero .bp-title-flower {
+    right: -42px;
+    font-size: 72px;
+    top: -5px;
+  }
+  html[lang='ko'] .bp-about h2 {
+    font-size: 38px;
+  }
+  html[lang='ko'] .bp-map .bp-project-node strong {
+    font-size: 14px;
+  }
+  html[lang='ko'] .bp-map .bp-project-node {
+    min-height: 123px;
+  }
+  html[lang='ko'] .bp-center-node small {
+    font-size: 10px;
+  }
+  html[lang='ko'] .bp-kicker {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  html[lang='ko'] .bp-hero-footnote {
+    gap: 8px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  html[lang='ko'] .bp-contact h2 {
+    font-size: 38px;
+  }
+}
+@media (max-width: 360px) {
+  .language-switch button {
+    padding: 6px;
+    font-size: 10px;
+  }
+  .bp-header-actions {
+    gap: 5px;
+  }
+  .portfolio .bp-header-actions .bp-world-link {
+    padding: 8px;
+    font-size: 12px;
+  }
+  html[lang='ko'] .portfolio .bp-hero h1 {
+    font-size: 60px;
+  }
+  html[lang='ko'] .bp-hero .bp-title-flower {
+    right: -30px;
+    font-size: 60px;
+  }
+  html[lang='ko'] .bp-about h2 {
+    font-size: 32px;
+  }
+}
+@media print {
+  .language-switch {
+    display: none;
+  }
+}
+
+/* Korean glyphs also need the same sans-serif family inside controls and
+   small labels that otherwise declare their own Latin-only display font. */
+html[lang='ko'] .experience :is(p, button, a, small, span, strong, h1, h2, h3, h4, em, li, dt, dd) {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+html[lang='ko']
+  .experience
+  :is(.bp-brand-mark, .bp-brand-mark span, .bp-monogram, .bp-monogram span) {
+  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+}
+
+.bp-world-link .bp-world-text {
+  font-size: inherit;
+}
+
+.portfolio .bp-header-actions .bp-world-link i {
+  display: inline;
+}

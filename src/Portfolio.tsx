@@ -1,12 +1,13 @@
+import { LanguageSwitch } from './components/LanguageSwitch';
+import { useLanguage } from './i18n/LanguageProvider';
 import { useEffect, useRef, useState } from 'react';
-import { projects, commercialProjects, profile, projectSkills as skills } from './data';
+import { profile, projectSkills as skills } from './data';
 import type { PanelId } from './data';
 import { Arrow } from './icons';
 import { GoodStamp } from './components/GoodStamp';
 import { ProjectMap } from './components/ProjectMap';
 import { ProjectModule } from './components/ProjectModule';
 import './portfolio.css';
-
 export default function Portfolio({
   onWorld,
   onOpen,
@@ -14,6 +15,11 @@ export default function Portfolio({
   onWorld: () => void;
   onOpen: (id: PanelId) => void;
 }) {
+  const {
+    t,
+    content: { projects, commercialProjects },
+  } = useLanguage();
+
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [copied, setCopied] = useState(false),
     [copyFailed, setCopyFailed] = useState(false);
@@ -99,72 +105,85 @@ export default function Portfolio({
   return (
     <div className="portfolio" ref={container}>
       <a className="bp-access-link" href="#bp-work">
-        Go to selected work
+        {t('Go to selected work')}
       </a>
       <header className="bp-header">
         <div className="bp-reading-progress" aria-hidden="true" />
         <button
           className="bp-brand"
           onClick={() => jump('overview')}
-          aria-label="Portfolio overview"
+          aria-label={t('Portfolio overview')}
         >
           <span className="bp-brand-mark">
-            e<span>n</span>
+            {t('e')}
+            <span>{t('n')}</span>
             <i>✳</i>
           </span>
           <span>
-            EMIL NIGAY<small>FRONTEND ENGINEER / SEOUL</small>
+            {t('EMIL NIGAY')}
+            <small>{t('FRONTEND ENGINEER / SEOUL')}</small>
           </span>
         </button>
-        <nav aria-label="Portfolio navigation">
+        <nav aria-label={t('Portfolio navigation')}>
           {['overview', 'work', 'about'].map((id) => (
             <button
               key={id}
               onClick={() => jump(id)}
               aria-current={activeSection === id ? 'location' : undefined}
             >
-              {id === 'work' ? 'Selected work' : id}
+              {id === 'work' ? t('Selected work') : t(id)}
             </button>
           ))}
           <button onClick={() => onOpen('resume')}>
-            Résumé <Arrow diagonal />
+            {t('Résumé')}
+            <Arrow diagonal />
           </button>
         </nav>
-        <button className="bp-world-link" onClick={onWorld}>
-          <span>←</span> Back to world <i>3D</i>
-        </button>
+        <div className="bp-header-actions">
+          <LanguageSwitch />
+          <button className="bp-world-link" onClick={onWorld} aria-label={t('Back to world')}>
+            <span>←</span>
+            <span className="bp-world-text">{t('Back to world')}</span>
+            <i>{t('3D')}</i>
+          </button>
+        </div>
       </header>
       <main className="bp-main">
         <section className="bp-hero" id="bp-overview" aria-labelledby="bp-title">
           <div className="bp-hero-copy">
             <div className="bp-kicker">
-              <span className="bp-status-light" /> OPEN TO REMOTE OPPORTUNITIES{' '}
-              <span>/ SEOUL, KR</span>
+              <span className="bp-status-light" />
+              {t('OPEN TO REMOTE OPPORTUNITIES')} <span>{t('/ SEOUL, KR')}</span>
             </div>
-            <p className="bp-hello">FRONTEND ENGINEER. CREATIVE BUILDER.</p>
-            <h1 id="bp-title" aria-label="I make good things.">
-              I MAKE
+            <p className="bp-hello">{t('FRONTEND ENGINEER. CREATIVE BUILDER.')}</p>
+            <h1 id="bp-title" aria-label={t('I make good things.')}>
+              {t('I MAKE')}
               <br />
               <GoodStamp />
               <br />
-              THINGS<span className="bp-title-period">.</span>
+              {t('THINGS')}
+              <span className="bp-title-period">.</span>
             </h1>
             <p className="bp-hero-description">
-              I’m Emil, a frontend engineer based in Seoul.
-              <br />I turn complex ideas into useful digital experiences—with a little personality
-              along the way.
+              {t('I’m Emil, a frontend engineer based in Seoul.')}
+              <br />
+              {t(
+                'I turn complex ideas into useful digital experiences—with a little personality along the way.',
+              )}
             </p>
             <div className="bp-hero-actions">
               <button className="bp-primary" onClick={() => jump('work')}>
-                Follow the work <Arrow />
+                {t('Follow the work')}
+                <Arrow />
               </button>
               <button className="bp-text-button" onClick={() => jump('contact')}>
-                Let’s talk <Arrow diagonal />
+                {t('Let’s talk')}
+                <Arrow diagonal />
               </button>
             </div>
             <div className="bp-hero-footnote">
-              <span>SERIOUS ABOUT THE DETAILS.</span>
-              <span>PLAYFUL ABOUT THE POSSIBILITIES.</span>
+              <span>{t('SERIOUS ABOUT THE DETAILS.')}</span>
+              <span>{t('PLAYFUL ABOUT THE POSSIBILITIES.')}</span>
             </div>
           </div>
           <ProjectMap
@@ -179,75 +198,86 @@ export default function Portfolio({
               4<span>+</span>
             </strong>
             <p>
-              Years building
+              {t('Years building')}
               <br />
-              <b>production applications</b>
+              <b>{t('production applications')}</b>
             </p>
           </div>
           <div>
             <strong>03</strong>
             <p>
-              Industries explored
+              {t('Industries explored')}
               <br />
-              <b>Education · Security · Commerce</b>
+              <b>{t('Education · Security · Commerce')}</b>
             </p>
           </div>
           <div>
             <strong>01</strong>
             <p>
-              Independent product
+              {t('Independent product')}
               <br />
-              <b>Built across the entire stack</b>
+              <b>{t('Built across the entire stack')}</b>
             </p>
           </div>
-          <span className="bp-proof-note">IDEAS → INTERFACES → REAL PRODUCTS</span>
+          <span className="bp-proof-note">{t('IDEAS → INTERFACES → REAL PRODUCTS')}</span>
         </div>
         <section className="bp-work" id="bp-work" aria-labelledby="bp-work-title">
           <aside className="bp-work-rail">
-            <span className="bp-section-index">01 / SELECTED WORK</span>
+            <span className="bp-section-index">{t('01 / SELECTED WORK')}</span>
             <h2 id="bp-work-title">
-              Real work.
+              {t('Real work.')}
               <br />
-              <em>Good stories.</em>
+              <em>{t('Good stories.')}</em>
             </h2>
-            <p>A few things I’ve helped bring to life. Choose a skill to see it in practice.</p>
+            <p>
+              {t('A few things I’ve helped bring to life. Choose a skill to see it in practice.')}
+            </p>
             <button
               className={`bp-filter-all ${!selectedSkill ? 'active' : ''}`}
               onClick={() => setSelectedSkill(null)}
               aria-pressed={!selectedSkill}
             >
-              All work <span>04</span>
+              {t('All work')}
+              <span>04</span>
             </button>
-            <div className="bp-skill-filters" aria-label="Filter projects by skill">
+            <div className="bp-skill-filters" aria-label={t('Filter projects by skill')}>
               {skills.map((s) => (
                 <button
-                  key={s.name}
+                  key={t(s.name)}
                   onClick={() => setSelectedSkill(selectedSkill === s.name ? null : s.name)}
                   aria-pressed={s.name === selectedSkill}
                 >
                   <span className="bp-filter-port" />
-                  {s.name}
+                  {t(s.name)}
                   <span>{s.projects.length}</span>
                 </button>
               ))}
             </div>
             <div className="bp-rail-note">
-              <span>↳</span>These connections come from
+              <span>↳</span>
+              {t('These connections come from')}
               <br />
-              real project experience.
+              {t('real project experience.')}
             </div>
           </aside>
           <div className="bp-modules">
             <div className="bp-work-count" role="status">
               <span>
                 {selectedSkill
-                  ? `${selectedSkill} → ${visible.length} ${visible.length === 1 ? 'project' : 'projects'}`
-                  : 'FOUR PROJECTS. FOUR DIFFERENT CHALLENGES.'}
+                  ? t('{0} → {1} {2}', {
+                      '0': selectedSkill,
+                      '1': visible.length,
+                      '2': visible.length === 1 ? t('project') : t('projects'),
+                    })
+                  : t('FOUR PROJECTS. FOUR DIFFERENT CHALLENGES.')}
               </span>
               {selectedSkill && (
-                <button onClick={() => setSelectedSkill(null)}>Clear filter ×</button>
+                <button onClick={() => setSelectedSkill(null)}>{t('Clear filter ×')}</button>
               )}
-              <span>{String(visible.length).padStart(2, '0')} MODULES</span>
+              <span>
+                {String(visible.length).padStart(2, '0')}
+                {t('MODULES')}
+              </span>
             </div>
             {visible.map((p) => (
               <ProjectModule key={p.id} project={p} selectedSkill={selectedSkill} onOpen={onOpen} />
@@ -255,41 +285,46 @@ export default function Portfolio({
             <div className="bp-work-end">
               <span>✳</span>
               <p>
-                The common thread?
+                {t('The common thread?')}
                 <br />
-                <strong>Making complicated things feel simple.</strong>
+                <strong>{t('Making complicated things feel simple.')}</strong>
               </p>
             </div>
           </div>
         </section>
         <section className="bp-about" id="bp-about" aria-labelledby="bp-about-title">
           <div className="bp-about-copy">
-            <span className="bp-section-index">02 / THE PERSON BEHIND THE PLANS</span>
+            <span className="bp-section-index">{t('02 / THE PERSON BEHIND THE PLANS')}</span>
             <h2 id="bp-about-title">
-              A builder.
-              <br />A curious human.
+              {t('A builder.')}
               <br />
-              <em>Your next teammate?</em>
+              {t('A curious human.')}
+              <br />
+              <em>{t('Your next teammate?')}</em>
             </h2>
             <p>
-              I’m Emil, a frontend developer based in Seoul. I work with React, Next.js, and
-              TypeScript, connecting interfaces with the APIs and data that make them useful.
+              {t(
+                'I’m Emil, a frontend developer based in Seoul. I work with React, Next.js, and TypeScript, connecting interfaces with the APIs and data that make them useful.',
+              )}
             </p>
             <p>
-              My commercial work spans tutoring, cybersecurity, and commerce. My own project, Rinae
-              Korean, lets me build a complete product - from the learning experience to its
-              database.
+              {t(
+                'My commercial work spans tutoring, cybersecurity, and commerce. My own project, Rinae Korean, lets me build a complete product - from the learning experience to its database.',
+              )}
             </p>
             <button className="bp-text-button" onClick={() => onOpen('about')}>
-              A little more about me <Arrow diagonal />
+              {t('A little more about me')}
+              <Arrow diagonal />
             </button>
             <div className="bp-about-location">
-              <span className="bp-status-light" /> Seoul, South Korea <span>UTC +09:00</span>
+              <span className="bp-status-light" />
+              {t('Seoul, South Korea')}
+              <span>{t('UTC +09:00')}</span>
             </div>
           </div>
           <div className="bp-experience">
             <div className="bp-experience-heading">
-              <span>THE PATH SO FAR</span>
+              <span>{t('THE PATH SO FAR')}</span>
               <span>2021 → 2026</span>
             </div>
             {commercialProjects.map((p) => (
@@ -303,27 +338,28 @@ export default function Portfolio({
             ))}
             <div className="bp-education">
               <span>2019 — 2023</span>
-              <strong>Bucheon University</strong>
-              <p>Bachelor of Computer Science</p>
+              <strong>{t('Bucheon University')}</strong>
+              <p>{t('Bachelor of Computer Science')}</p>
             </div>
             <button className="bp-resume-link" onClick={() => onOpen('resume')}>
-              View my résumé <Arrow diagonal />
+              {t('View my résumé')}
+              <Arrow diagonal />
             </button>
           </div>
         </section>
         <section className="bp-contact" id="bp-contact" aria-labelledby="bp-contact-title">
           <div>
-            <span className="bp-section-index">03 / NEXT CONNECTION</span>
+            <span className="bp-section-index">{t('03 / NEXT CONNECTION')}</span>
             <h2 id="bp-contact-title">
-              Good things start
+              {t('Good things start')}
               <br />
-              with a <em>hello.</em>
+              {t('with a')} <em>{t('hello.')}</em>
               <span>✳</span>
             </h2>
             <p>
-              I’m open to remote frontend opportunities.
+              {t('I’m open to remote frontend opportunities.')}
               <br />
-              Have a thoughtful product and a place on your team?
+              {t('Have a thoughtful product and a place on your team?')}
             </p>
           </div>
           <div className="bp-contact-links">
@@ -332,28 +368,35 @@ export default function Portfolio({
               <Arrow diagonal />
             </a>
             <div className="bp-contact-actions">
-              <button onClick={copy}>{copied ? '✓ Email copied' : 'Copy email address'}</button>
+              <button onClick={copy}>
+                {copied ? t('✓ Email copied') : t('Copy email address')}
+              </button>
               <a href={profile.github} target="_blank" rel="noreferrer">
-                GitHub <Arrow diagonal />
+                {t('GitHub')}
+                <Arrow diagonal />
               </a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn <Arrow diagonal />
+                {t('LinkedIn')}
+                <Arrow diagonal />
               </a>
             </div>
             <span className="bp-copy-status" role="status">
               {copyFailed
-                ? 'Please select and copy the email address above.'
+                ? t('Please select and copy the email address above.')
                 : copied
-                  ? 'Email copied to clipboard.'
+                  ? t('Email copied to clipboard.')
                   : ''}
             </span>
           </div>
         </section>
         <footer className="bp-footer">
-          <span>© {new Date().getFullYear()} EMIL NIGAY</span>
-          <span>REAL WORK / DIFFERENT DIMENSIONS</span>
+          <span>
+            © {new Date().getFullYear()} {t('EMIL NIGAY')}
+          </span>
+          <span>{t('REAL WORK / DIFFERENT DIMENSIONS')}</span>
           <button onClick={onWorld}>
-            Explore the world <Arrow diagonal />
+            {t('Explore the world')}
+            <Arrow diagonal />
           </button>
         </footer>
       </main>

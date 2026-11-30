@@ -14,3 +14,8 @@ export const Spark = () => (
     <path d="m24 1 4.9 14.5L43 10l-8.3 12.3L47 30l-15-1 1 16-9-13-9 13 1-16-15 1 12.3-7.7L5 10l14.1 5.5Z" />
   </svg>
 );
+export const CloseIcon = () => (
+  <svg className="close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);

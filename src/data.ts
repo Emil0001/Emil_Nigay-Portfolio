@@ -180,7 +180,7 @@ export const projects: Project[] = [
     category: 'E-COMMERCE · FRONTEND',
     color: '#303420',
     ink: '#e9fc7a',
-    years: 'Jan 2021 — May 2022',
+    years: 'Mar 2021 — Apr 2022',
     role: 'Frontend Engineer · WebMediaGroup',
     intro:
       'Turning a large catalog into an approachable shopping experience. I worked on core e-commerce features for a marketplace selling electronics and hardware in Uzbekistan.',

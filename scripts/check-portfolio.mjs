@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 
 await mkdir('test-results', { recursive: true });
 const browser = await launchBrowser();
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(90000);
 const errors = [],
   requests = [];

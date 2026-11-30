@@ -1,10 +1,10 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { projects, projectSkills as skills } from '../data';
+import { projectSkills as skills } from '../data';
 import type { PanelId, ProjectId } from '../data';
 import { Arrow } from '../icons';
 import { ProjectMark } from './ProjectMark';
-
 export function ProjectMap({
   onOpen,
   selectedSkill,
@@ -14,6 +14,11 @@ export function ProjectMap({
   selectedSkill: string | null;
   onSkill: (skill: string) => void;
 }) {
+  const {
+    t,
+    content: { projects },
+  } = useLanguage();
+
   const [active, setActive] = useState<ProjectId | null>(null);
   const filter = skills.find((s) => s.name === selectedSkill);
   const preview = projects.find((p) => p.id === active);
@@ -55,7 +60,7 @@ export function ProjectMap({
     <div className="bp-map-shell">
       <div
         className="bp-diagram bp-map"
-        aria-label="Interactive map of Emil’s projects"
+        aria-label={t('Interactive map of Emil’s projects')}
         onPointerMove={tilt}
         onPointerLeave={settle}
         onBlur={(event) => {
@@ -65,8 +70,8 @@ export function ProjectMap({
         }}
       >
         <div className="bp-diagram-caption">
-          <span>PROJECT NETWORK / 01</span>
-          <span>{active ? 'PREVIEW ONLINE ↙' : 'PICK A PROJECT ↗'}</span>
+          <span>{t('PROJECT NETWORK / 01')}</span>
+          <span>{active ? t('PREVIEW ONLINE ↙') : t('PICK A PROJECT ↗')}</span>
         </div>
         <svg className="bp-wires" viewBox="0 0 560 420" aria-hidden="true">
           {projects.map((p) => (
@@ -84,27 +89,28 @@ export function ProjectMap({
           {preview ? (
             <button
               className="bp-live-preview"
-              aria-label={`Preview ${preview.name} case study`}
+              aria-label={t('Preview {0} case study', { '0': preview.name })}
               onClick={() => onOpen(preview.id)}
             >
               <img src={preview.images[0].src} alt="" />
               <strong>{preview.name}</strong>
               <small>{preview.tags.slice(0, 2).join(' · ')}</small>
-              <span>Take a closer look ↗</span>
+              <span>{t('Take a closer look ↗')}</span>
             </button>
           ) : (
             <>
               <div className="bp-monogram">
-                e<span>n</span>
+                {t('e')}
+                <span>{t('n')}</span>
                 <i aria-hidden="true">✳</i>
               </div>
-              <strong>EMIL NIGAY</strong>
+              <strong>{t('EMIL NIGAY')}</strong>
               <small>
-                Frontend engineer.
+                {t('Frontend engineer.')}
                 <br />
-                Full-stack curiosity.
+                {t('Full-stack curiosity.')}
               </small>
-              <span className="bp-node-coordinate">SEOUL → EVERYWHERE</span>
+              <span className="bp-node-coordinate">{t('SEOUL → EVERYWHERE')}</span>
             </>
           )}
         </div>
@@ -113,7 +119,7 @@ export function ProjectMap({
             key={p.id}
             className={`bp-project-node bp-node-${p.id}`}
             data-related={filter ? String(filter.projects.includes(p.id)) : undefined}
-            aria-label={`Open ${p.name} case study`}
+            aria-label={t('Open {0} case study', { '0': p.name })}
             style={
               {
                 '--node-x': `${positions[p.id][0]}%`,
@@ -139,17 +145,17 @@ export function ProjectMap({
           </button>
         ))}
         <span className="bp-diagram-note">
-          Four live connections.
+          {t('Four live connections.')}
           <br />
-          <em>One creative engineer.</em>
+          <em>{t('One creative engineer.')}</em>
         </span>
         <span className="bp-map-star" aria-hidden="true">
           ✳
         </span>
       </div>
       <div className="bp-map-tools">
-        <span>Try a connection</span>
-        <div aria-label="Highlight project connections by skill">
+        <span>{t('Try a connection')}</span>
+        <div aria-label={t('Highlight project connections by skill')}>
           {['React', 'Next.js', 'TypeScript', 'GraphQL', 'Vue.js', 'PostgreSQL'].map((skill) => (
             <button
               key={skill}
@@ -165,8 +171,12 @@ export function ProjectMap({
         </div>
         <p role="status">
           {filter
-            ? `${filter.name} connects to ${filter.projects.length} ${filter.projects.length === 1 ? 'project' : 'projects'}. The work below follows your selection.`
-            : 'Hover or focus a project to peek inside.'}
+            ? t('{0} connects to {1} {2}. The work below follows your selection.', {
+                '0': filter.name,
+                '1': filter.projects.length,
+                '2': filter.projects.length === 1 ? t('project') : t('projects'),
+              })
+            : t('Hover or focus a project to peek inside.')}
         </p>
       </div>
     </div>

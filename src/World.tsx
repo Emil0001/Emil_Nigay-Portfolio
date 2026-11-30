@@ -1,3 +1,4 @@
+import { useLanguage } from './i18n/LanguageProvider';
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import * as THREE from 'three';
@@ -14,12 +15,12 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createWorldAudio } from './WorldAudio';
 import type { PanelId, ProjectId } from './data';
-
 export interface WorldApi {
   zoom: (direction: number) => void;
   reset: () => void;
   visit: (id: ProjectId) => void;
   leave: () => void;
+  stop: () => void;
   sound: () => boolean;
 }
 interface Props {
@@ -33,7 +34,6 @@ interface Props {
   onCollect: (count: number) => void;
   apiRef: RefObject<WorldApi | null>;
 }
-
 const landmarks: {
   id: ProjectId;
   name: string;
@@ -70,8 +70,11 @@ const landmarks: {
     position: [-2.4, 3.4, 3.7],
   },
 ];
-
 export default function World(props: Props) {
+  const { t } = useLanguage();
+  const translation = useRef(t);
+  translation.current = t;
+
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<(HTMLButtonElement | null)[]>([]);
   const youLabel = useRef<HTMLDivElement>(null);
@@ -80,7 +83,6 @@ export default function World(props: Props) {
   const currentRoomRef = useRef<ProjectId | null>(null);
   const latest = useRef(props);
   latest.current = props;
-
   useEffect(() => {
     const root = host.current!;
     let renderer: THREE.WebGLRenderer;
@@ -104,7 +106,9 @@ export default function World(props: Props) {
     renderer.toneMappingExposure = 1.05;
     renderer.domElement.setAttribute(
       'aria-label',
-      'An explorable cyberpunk city district. Click the ground to move the guide, drag to rotate, or choose a labeled building to explore a project.',
+      translation.current(
+        'An explorable cyberpunk city district. Click the ground to move the guide, drag to rotate, or choose a labeled building to explore a project.',
+      ),
     );
     renderer.domElement.setAttribute('role', 'img');
     root.prepend(renderer.domElement);
@@ -129,7 +133,6 @@ export default function World(props: Props) {
     controls.rotateSpeed = 0.65;
     controls.update();
     controls.saveState();
-
     const hemi = new THREE.HemisphereLight('#95b8eb', '#402456', 2.3);
     scene.add(hemi);
     const sun = new THREE.DirectionalLight('#a9c7ff', 3.2);
@@ -153,7 +156,6 @@ export default function World(props: Props) {
     const fill = new THREE.DirectionalLight('#ed67ce', 2);
     fill.position.set(6, 4, -5);
     scene.add(fill);
-
     const { box, sphere, cylinder, ring } = createScenePrimitives();
     const district = createCyberDistrict(scene, renderer.capabilities.getMaxAnisotropy());
     const {
@@ -175,13 +177,11 @@ export default function World(props: Props) {
     const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.36, 0.4, 1.15);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
-
     const { rooms, buildRoom } = createProjectRooms(
       scene,
       renderer.capabilities.getMaxAnisotropy(),
       () => alive,
     );
-
     // An original courier robot with a luminous visor and backpack power cell.
     const guide = new THREE.Group();
     guide.position.set(0, 0.07, 1.2);
@@ -312,7 +312,10 @@ export default function World(props: Props) {
     const interactive = [rinae, fine, wiki, glotr, mailbox, signpost];
     const pointer = new THREE.Vector2(),
       raycaster = new THREE.Raycaster();
-    let down: { x: number; y: number } | null = null;
+    let down: {
+      x: number;
+      y: number;
+    } | null = null;
     let hovered: THREE.Object3D | null = null;
     function ray(event: PointerEvent) {
       const bounds = renderer.domElement.getBoundingClientRect();
@@ -456,6 +459,13 @@ export default function World(props: Props) {
       },
       visit,
       leave,
+      stop: () => {
+        cancelJourney();
+        keys.clear();
+        speed = 0;
+        destination.visible = targetHalo.visible = false;
+        root.dataset.walking = 'false';
+      },
       sound: () => audio.toggle(),
     };
     let previousTime = 0,
@@ -479,7 +489,6 @@ export default function World(props: Props) {
       latest.current.onError();
     };
     renderer.domElement.addEventListener('webglcontextlost', contextLost);
-
     function render(time: number) {
       if (!alive) return;
       const dt = Math.min((time - previousTime) / 1000, 0.1);
@@ -624,7 +633,12 @@ export default function World(props: Props) {
         const scale = !reducedMotion && object === hovered ? 1.018 : 1;
         object.scale.lerp(hoverScale.setScalar(scale), 0.15);
       }
-      const labelRects: { left: number; right: number; top: number; bottom: number }[] = [];
+      const labelRects: {
+        left: number;
+        right: number;
+        top: number;
+        bottom: number;
+      }[] = [];
       const title = root.closest('.experience')?.querySelector('.world-title');
       const titleRect = title?.getBoundingClientRect();
       const titleTextRect = title?.querySelector('em')?.getBoundingClientRect();
@@ -741,7 +755,16 @@ export default function World(props: Props) {
       latest.current.apiRef.current = null;
     };
   }, []);
-
+  useEffect(() => {
+    host.current
+      ?.querySelector('canvas')
+      ?.setAttribute(
+        'aria-label',
+        t(
+          'An explorable cyberpunk city district. Click the ground to move the guide, drag to rotate, or choose a labeled building to explore a project.',
+        ),
+      );
+  }, [t]);
   return (
     <div className="world-canvas-wrap" ref={host}>
       {landmarks.map((landmark, i) => (
@@ -752,12 +775,12 @@ export default function World(props: Props) {
           }}
           className={`landmark-label label-${landmark.id}`}
           onClick={() => props.apiRef.current?.visit(landmark.id)}
-          aria-label={`Enter ${landmark.name}`}
+          aria-label={t('Enter {0}', { '0': landmark.name })}
         >
           <span className="label-dot" style={{ background: landmark.color }} />
           <span>
             {landmark.name}
-            <small>{landmark.subtitle}</small>
+            <small>{t(landmark.subtitle)}</small>
           </span>
           <span className="label-plus">↗</span>
         </button>
@@ -769,17 +792,19 @@ export default function World(props: Props) {
           if (currentRoomRef.current) props.onOpen(currentRoomRef.current);
         }}
       >
-        Explore this project <span className="label-plus">↗</span>
+        {t('Explore this project')}
+        <span className="label-plus">↗</span>
       </button>
       <button
         ref={exitLabel}
         className="landmark-label exit-label"
         onClick={() => props.apiRef.current?.leave()}
       >
-        ← Back outside
+        {t('← Back outside')}
       </button>
       <div className="you-label" ref={youLabel}>
-        YOU<span>↓</span>
+        {t('YOU')}
+        <span>↓</span>
       </div>
     </div>
   );

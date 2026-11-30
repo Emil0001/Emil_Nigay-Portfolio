@@ -7,6 +7,7 @@ const browser = await launchBrowser();
 const errors = [],
   checks = [];
 const page = await browser.newPage({
+  locale: 'en-US',
   viewport: { width: 1440, height: 1000 },
   deviceScaleFactor: 1,
 });
@@ -48,6 +49,23 @@ try {
   await page.keyboard.up('d');
   checks.push('Keyboard movement changes the character position');
 
+  await page.getByRole('button', { name: 'Enter FineTeacher', exact: true }).click();
+  await page.locator('.world-canvas-wrap[data-traveling="fineteacher"]').waitFor();
+  await page.getByRole('button', { name: 'Open destinations', exact: true }).click();
+  await page.locator('.destination-card').filter({ hasText: 'Wiki Security' }).click();
+  await page.getByRole('heading', { name: 'Wiki Security.', exact: true }).waitFor();
+  assert.equal(await page.locator('.world-canvas-wrap').getAttribute('data-room'), null);
+  assert.equal(await page.locator('.world-canvas-wrap').getAttribute('data-traveling'), null);
+  await page.locator('.next-project').click();
+  await page.getByRole('heading', { name: 'Glotr.uz.', exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(
+    await page.locator('.destinations-button').evaluate((el) => el === document.activeElement),
+    true,
+  );
+  checks.push('Project-list and next-project browsing open immediately and cancel pending travel');
+  console.log(checks.at(-1));
+
   await page.getByRole('button', { name: 'Enter Rinae Korean', exact: true }).click();
   await page.locator('.world-canvas-wrap[data-traveling="rinae"]').waitFor();
   assert.equal(await page.locator('.detail-dialog').evaluate((el) => el.open), false);
@@ -78,8 +96,7 @@ try {
     ['wiki', 'Wiki Security'],
     ['glotr', 'Glotr.uz'],
   ]) {
-    await page.getByRole('button', { name: 'Open destinations', exact: true }).click();
-    await page.locator('.destination-card').filter({ hasText: name }).click();
+    await page.getByRole('button', { name: `Enter ${name}`, exact: true }).click();
     await page.locator(`.world-canvas-wrap[data-room="${id}"]`).waitFor();
     await page.locator('.detail-dialog[open]').waitFor();
     await page.getByRole('button', { name: 'View screenshot 2' }).click();
@@ -131,6 +148,10 @@ try {
   await page.getByRole('button', { name: 'Open destinations', exact: true }).click();
   await page.screenshot({ path: 'test-results/mobile-destinations.png' });
   await page.locator('.destination-card').filter({ hasText: 'Rinae Korean' }).click();
+  await page.locator('.detail-dialog[open]').waitFor();
+  assert.equal(await page.locator('.world-canvas-wrap').getAttribute('data-room'), null);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Enter Rinae Korean', exact: true }).click();
   await page.locator('.world-canvas-wrap[data-room="rinae"]').waitFor();
   await page.locator('.detail-dialog[open]').waitFor();
   await page.screenshot({ path: 'test-results/mobile-panel.png' });
@@ -146,7 +167,7 @@ try {
     '1',
   );
   checks.push('Reduced-motion mode renders successfully');
-  const fallback = await browser.newPage();
+  const fallback = await browser.newPage({ locale: 'en-US' });
   await fallback.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {

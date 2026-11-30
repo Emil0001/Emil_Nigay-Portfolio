@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { walkable, surfaceHeight } from '../src/navigation.ts';
 
 const browser = await launchBrowser();
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(45000);
 const camera = new THREE.OrthographicCamera(
   (-15.8 * 1.44) / 2,

@@ -1,10 +1,9 @@
+import { useLanguage } from '../i18n/LanguageProvider';
 import { useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { projectNotes as notes } from '../data';
 import type { PanelId, Project } from '../data';
 import { Arrow } from '../icons';
 import { ProjectMark } from './ProjectMark';
-
 export function ProjectModule({
   project: p,
   selectedSkill,
@@ -14,6 +13,11 @@ export function ProjectModule({
   selectedSkill: string | null;
   onOpen: (id: PanelId) => void;
 }) {
+  const {
+    t,
+    content: { projectNotes: notes },
+  } = useLanguage();
+
   const n = notes[p.id];
   const [imageIndex, setImageIndex] = useState(0);
   const picture = p.images[imageIndex];
@@ -41,7 +45,7 @@ export function ProjectModule({
           <i />
           {p.number} / {n.kind}
         </span>
-        <span>{p.ownership === 'personal' ? 'PERSONAL PRODUCT' : 'COMMERCIAL WORK'}</span>
+        <span>{p.ownership === 'personal' ? t('PERSONAL PRODUCT') : t('COMMERCIAL WORK')}</span>
       </div>
       <div className="bp-project-intro">
         <div>
@@ -68,7 +72,7 @@ export function ProjectModule({
             cycle(event.key === 'ArrowRight' ? 1 : -1);
           }
         }}
-        aria-label={`View ${p.name} case study`}
+        aria-label={t('View {0} case study', { '0': p.name })}
       >
         <div className="bp-image-chrome">
           <span>
@@ -77,7 +81,7 @@ export function ProjectModule({
             <i />
           </span>
           <span>
-            {p.url ? new URL(p.url).hostname.replace('www.', '') : p.name + ' / product view'}
+            {p.url ? new URL(p.url).hostname.replace('www.', '') : p.name + t(' / product view')}
           </span>
           <span>↗</span>
         </div>
@@ -88,23 +92,27 @@ export function ProjectModule({
           loading={p.id === 'rinae' ? 'eager' : 'lazy'}
         />
         <span className="bp-image-action">
-          Explore the case study <Arrow diagonal />
+          {t('Explore the case study')}
+          <Arrow diagonal />
         </span>
         <span className="bp-floating-cursor" aria-hidden="true">
-          OPEN
+          {t('OPEN')}
           <Arrow diagonal />
         </span>
       </button>
       {p.images.length > 1 && (
-        <div className="bp-inline-gallery" aria-label={`${p.name} screenshots`}>
+        <div className="bp-inline-gallery" aria-label={t('{0} screenshots', { '0': p.name })}>
           <p aria-live="polite">{picture.caption}</p>
           <span>
             {imageIndex + 1} / {p.images.length}
           </span>
-          <button onClick={() => cycle(-1)} aria-label={`Previous ${p.name} screenshot`}>
+          <button
+            onClick={() => cycle(-1)}
+            aria-label={t('Previous {0} screenshot', { '0': p.name })}
+          >
             ←
           </button>
-          <button onClick={() => cycle(1)} aria-label={`Next ${p.name} screenshot`}>
+          <button onClick={() => cycle(1)} aria-label={t('Next {0} screenshot', { '0': p.name })}>
             →
           </button>
         </div>
@@ -113,7 +121,7 @@ export function ProjectModule({
         <div className="bp-project-description">
           <p>{p.intro}</p>
           <div className="bp-built">
-            <span className="bp-label">WHAT I BUILT</span>
+            <span className="bp-label">{t('WHAT I BUILT')}</span>
             {n.built.map((item) => (
               <span key={item}>
                 <i>↳</i>
@@ -124,19 +132,19 @@ export function ProjectModule({
         </div>
         <dl>
           <div>
-            <dt>MY ROLE</dt>
+            <dt>{t('MY ROLE')}</dt>
             <dd>{p.role}</dd>
           </div>
           <div>
-            <dt>WHEN</dt>
+            <dt>{t('WHEN')}</dt>
             <dd>{p.years}</dd>
           </div>
           <div>
-            <dt>STACK</dt>
+            <dt>{t('STACK')}</dt>
             <dd className="bp-stack">
               {p.tags.map((tag) => (
-                <span key={tag} className={tag === selectedSkill ? 'selected' : ''}>
-                  {tag}
+                <span key={t(tag)} className={tag === selectedSkill ? 'selected' : ''}>
+                  {t(tag)}
                 </span>
               ))}
             </dd>
@@ -145,16 +153,18 @@ export function ProjectModule({
       </div>
       <div className="bp-project-bottom">
         <p>
-          <span>DELIVERED</span>
+          <span>{t('DELIVERED')}</span>
           {n.outcome}
         </p>
         <div>
           <button onClick={() => onOpen(p.id)}>
-            Case study <Arrow diagonal />
+            {t('Case study')}
+            <Arrow diagonal />
           </button>
           {p.url && (
             <a href={p.url} target="_blank" rel="noreferrer">
-              Live website <Arrow diagonal />
+              {t('Live website')}
+              <Arrow diagonal />
             </a>
           )}
         </div>

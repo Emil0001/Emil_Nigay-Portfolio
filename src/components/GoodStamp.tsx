@@ -1,17 +1,18 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { addBurst, advanceParticles, advanceSpring, kickSpring } from '../effects/stamp-physics';
 import type { ConfettiParticle, Spring } from '../effects/stamp-physics';
 import './good-stamp.css';
-
 export function GoodStamp() {
+  const { t } = useLanguage();
+
   const stamp = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const spring = useRef<Spring>({ displacement: 0, velocity: 0 });
   const particles = useRef<ConfettiParticle[]>([]);
   const [animating, setAnimating] = useState(false);
   const [message, setMessage] = useState('');
-
   useEffect(() => {
     if (!animating) return;
     const surface = canvas.current!;
@@ -96,7 +97,6 @@ export function GoodStamp() {
       motion.removeEventListener('change', preference);
     };
   }, [animating]);
-
   function celebrate() {
     setMessage('Good, by design.');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -108,16 +108,15 @@ export function GoodStamp() {
     kickSpring(spring.current);
     setAnimating(true);
   }
-
   return (
     <em className="bp-stamp" ref={stamp}>
       <button
         type="button"
         className="bp-good-stamp"
         onClick={celebrate}
-        aria-label="Make something good"
+        aria-label={t('Make something good')}
       >
-        GOOD
+        {t('GOOD')}
         <span className="bp-title-flower" aria-hidden="true">
           ✳
         </span>
@@ -128,7 +127,7 @@ export function GoodStamp() {
           document.body,
         )}
       <span className="sr-only" role="status">
-        {message}
+        {t(message)}
       </span>
     </em>
   );

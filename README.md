@@ -21,11 +21,27 @@ npm run build
 npm run preview
 ```
 
-The output in `dist/` is a static website. No backend, database, or environment variables are required.
+The UI output in `dist/` is a static website. On Vercel, `api/locale.ts` adds a small country-detection endpoint. No database, API keys, or environment variables are required. On other static hosts, language detection falls back to the browser language.
+
+## Languages
+
+Korean and English are available in both modes and in the project dialogs and printable résumé. KOR / ENG buttons switch immediately without resetting the 3D scene, selected filters, or gallery position. Brand names, technical product names, and original project screenshots retain their original wording.
+
+Initial language priority is an explicit `?lang=ko` or `?lang=en` link, a saved manual choice, Vercel's IP country (`KR` selects Korean; other countries select English), then the browser language if country detection is unavailable. The country endpoint uses Vercel's `x-vercel-ip-country` header, returns only the country code, and disables shared caching. No external geolocation service is used. A late detection response cannot override a manual choice.
+
+Examples:
+
+- `/?lang=ko` opens the Korean world.
+- `/?view=portfolio&lang=en` opens the English portfolio.
+- `/?view=portfolio&lang=ko#resume` opens the Korean résumé.
+
+Development serves `/api/locale` with an unknown country, so browser-language fallback is used locally. Country behavior can be tested with `npm run test:i18n`, which mocks the endpoint. Real IP detection requires deployment to Vercel; a VPN can affect the detected country.
+
+`src/i18n/ko.ts` owns interface translations, `src/i18n/content.ts` owns Korean project copy and derives dates from the shared source data, and `src/i18n/LanguageProvider.tsx` owns language selection. Country lookup is nonblocking and has a bounded timeout.
 
 ## Interaction
 
-Click a street to walk, drag to orbit, and scroll to zoom. WASD and arrow keys move relative to the camera. Choosing a building routes the guide to its entrance before opening the project story. Close the story to explore the room; Escape or the exit returns outside. Sound is opt-in.
+Click a street to walk, drag to orbit, and scroll to zoom. WASD and arrow keys move relative to the camera. Clicking a building in the world routes the guide to its entrance before opening the project story. The Destinations list and Next project button open case studies immediately, without waiting for travel. Quick browsing cancels any pending journey and preserves the current room or world position. Close the story to explore the room; Escape or the exit returns outside. Sound is opt-in.
 
 Portfolio mode includes project previews, skill filters, screenshot galleries, contact links, and a printable résumé. The GOOD stamp uses a damped spring and gravity-driven confetti. Repeated clicks add momentum and particles to the current effect, with bounded particle storage. Reduced-motion preferences disable decorative animation.
 
@@ -72,6 +88,7 @@ npx playwright install chromium
 npm run test:portfolio
 npm run test:browser
 npm run test:collisions
+npm run test:i18n
 ```
 
 The scripts prefer Playwright's Chromium and fall back to installed Chrome. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use another Chromium executable, or `PORTFOLIO_BASE_URL` to test another local server. Screenshots go to the ignored `test-results/` directory.
@@ -82,4 +99,4 @@ Unit tests cover collision boundaries, entrance and collectible reachability, br
 
 The 3D view is the heavier experience and still needs performance profiling on physical mobile devices. Its Three.js chunk is loaded only when entering the world. Automated viewport checks do not replace device testing.
 
-Project screenshots show the original products, including their original languages. The portfolio copy is English. Client work is presented as case studies, not as source code. A résumé can be printed or saved as PDF; there is no separate pre-generated CV download. Exploration progress lasts for the current session.
+Project screenshots show the original products, including their original languages. The portfolio copy is available in English and Korean. Client work is presented as case studies, not as source code. A résumé can be printed or saved as PDF; there is no separate pre-generated CV download. Exploration progress lasts for the current session.

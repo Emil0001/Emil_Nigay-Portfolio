@@ -1,19 +1,24 @@
+import { LanguageSwitch } from './components/LanguageSwitch';
+import { useLanguage } from './i18n/LanguageProvider';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { projects, profile, isPanelId } from './data';
+import { profile, isPanelId } from './data';
 import type { PanelId, ProjectId } from './data';
 import { ProjectContent, AboutContent, ContactContent } from './Panels';
-import { Arrow, Spark } from './icons';
+import { Arrow, Spark, CloseIcon } from './icons';
 import type { WorldApi } from './World';
 import Portfolio from './Portfolio';
 import { ResumeContent } from './Resume';
-
 const World = lazy(() => import('./World'));
 type View = 'world' | 'portfolio';
 const viewFromUrl = (): View =>
   new URLSearchParams(location.search).get('view') === 'portfolio' ? 'portfolio' : 'world';
-
 export default function App() {
+  const {
+    t,
+    content: { projects },
+  } = useLanguage();
+
   const [view, setView] = useState<View>(viewFromUrl);
   const [worldActivated, setWorldActivated] = useState(() => viewFromUrl() === 'world');
   const [panel, setPanel] = useState<PanelId | null>(() =>
@@ -39,7 +44,6 @@ export default function App() {
   const lastFocus = useRef<HTMLElement | null>(null);
   const activeProject = projects.find((p) => p.id === panel);
   const currentRoom = projects.find((p) => p.id === room);
-
   function changeView(next: View) {
     if (next === 'portfolio') api.current?.leave();
     closePanel();
@@ -52,9 +56,8 @@ export default function App() {
     url.hash = '';
     history.pushState(null, '', url.pathname + url.search);
   }
-
   function openPanel(id: PanelId) {
-    lastFocus.current = document.activeElement as HTMLElement;
+    if (!dialog.current?.open) lastFocus.current = document.activeElement as HTMLElement;
     setPanel(id);
     history.replaceState(null, '', `#${id}`);
   }
@@ -73,8 +76,12 @@ export default function App() {
   function goTo(id: ProjectId) {
     setMapOpen(false);
     setHintVisible(false);
-    if (view === 'portfolio' || failed) openPanel(id);
-    else api.current?.visit(id);
+    api.current?.stop();
+    if (view === 'world')
+      setVisited((current) => (current.includes(id) ? current : [...current, id]));
+    openPanel(id);
+    // A menu card disappears on selection. Restore focus to its persistent launcher.
+    if (mapOpen) lastFocus.current = document.querySelector<HTMLElement>('.destinations-button');
   }
   useEffect(() => {
     if (panel) {
@@ -138,10 +145,11 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title =
-      view === 'portfolio' ? 'Emil Nigay — Project network' : 'Emil Nigay — Neon District';
-  }, [view]);
-
+    document.title = t(
+      view === 'portfolio' ? 'Emil Nigay — Project network' : 'Emil Nigay — Neon District',
+    );
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+  }, [view, t]);
   return (
     <div
       className={`experience ${view === 'portfolio' ? 'portfolio-mode' : ''} ${night && view === 'world' ? 'evening' : ''} ${room && view === 'world' ? 'inside-room' : ''}`}
@@ -150,9 +158,9 @@ export default function App() {
       {worldActivated && (
         <div className="world-view" hidden={view !== 'world'}>
           <a href="#destinations" className="skip-link" onClick={() => setMapOpen(true)}>
-            Go to projects
+            {t('Go to projects')}
           </a>
-          <main className="full-world" aria-label="Emil Nigay’s interactive portfolio world">
+          <main className="full-world" aria-label={t('Emil Nigay’s interactive portfolio world')}>
             {!failed && (
               <Suspense fallback={null}>
                 <World
@@ -189,18 +197,21 @@ export default function App() {
                 api.current?.leave();
                 api.current?.reset();
               }}
-              aria-label="Return to the district overview"
+              aria-label={t('Return to the district overview')}
             >
               <span className="brand-sigil">
                 <Spark />
               </span>
               <span>
-                EMIL NIGAY<small>FRONTEND ENGINEER / SEOUL</small>
+                {t('EMIL NIGAY')}
+                <small>{t('FRONTEND ENGINEER / SEOUL')}</small>
               </span>
             </button>
             <div className="game-header-right">
+              <LanguageSwitch />
               <span className="available-pill">
-                <span className="status-dot" /> OPEN TO REMOTE WORK
+                <span className="status-dot" />
+                {t('OPEN TO REMOTE WORK')}
               </span>
               <a
                 className="view-portfolio-link"
@@ -210,12 +221,13 @@ export default function App() {
                   changeView('portfolio');
                 }}
               >
-                View portfolio <Arrow />
+                {t('View portfolio')}
+                <Arrow />
               </a>
               <button
                 className="round-ui"
                 onClick={() => openPanel('contact')}
-                aria-label="Contact Emil"
+                aria-label={t('Contact Emil')}
               >
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <rect
@@ -233,7 +245,7 @@ export default function App() {
               <button
                 className="round-ui menu-button"
                 onClick={() => setMapOpen(!mapOpen)}
-                aria-label="Open destinations"
+                aria-label={t('Open destinations')}
                 aria-expanded={mapOpen}
               >
                 <span />
@@ -244,45 +256,48 @@ export default function App() {
 
           {ready && !room && (
             <div className="world-title" aria-hidden="true">
-              <span>SEOUL / CREATIVE FREQUENCY 01</span>
+              <span>{t('SEOUL / CREATIVE FREQUENCY 01')}</span>
               <h1>
-                NEON
+                {t('NEON')}
                 <br />
                 <em>
-                  DISTRICT<span>_</span>
+                  {t('DISTRICT')}
+                  <span>_</span>
                 </em>
               </h1>
-              <p>Real projects. A different dimension.</p>
+              <p>{t('Real projects. A different dimension.')}</p>
               <span className="title-coordinate">
-                <i /> FOUR PROJECTS / ONE CONNECTED WORLD
+                <i />
+                {t('FOUR PROJECTS / ONE CONNECTED WORLD')}
               </span>
             </div>
           )}
           {room && currentRoom && (
             <div className="room-title">
-              <button onClick={() => api.current?.leave()}>← Back outside</button>
-              <span>YOU’RE EXPLORING</span>
+              <button onClick={() => api.current?.leave()}>{t('← Back outside')}</button>
+              <span>{t('YOU’RE EXPLORING')}</span>
               <h1>{currentRoom.name}</h1>
               <p>{currentRoom.place}</p>
               <button className="room-story" onClick={() => openPanel(room)}>
-                Read the project story <Arrow diagonal />
+                {t('Read the project story')}
+                <Arrow diagonal />
               </button>
             </div>
           )}
 
-          <aside className="exploration-status" aria-label="Exploration progress">
+          <aside className="exploration-status" aria-label={t('Exploration progress')}>
             <div className="passport-icon">✳</div>
             <div>
               <strong>
                 {String(visited.length).padStart(2, '0')}
                 <span> / 04</span>
               </strong>
-              <small>PROJECTS EXPLORED</small>
+              <small>{t('PROJECTS EXPLORED')}</small>
             </div>
             <span className="status-divider" />
             <div className="spark-count">
               <span>✧</span> {collected}
-              <small> / 5 signals</small>
+              <small>{t('/ 5 signals')}</small>
             </div>
           </aside>
 
@@ -290,7 +305,7 @@ export default function App() {
             <div className="world-hint" role="status">
               <span className="hint-icon">↗</span>
               <div>
-                <p>{hint}</p>
+                <p>{t(hint)}</p>
                 {!room && visited.length === 0 && (
                   <a
                     className="quick-overview"
@@ -300,35 +315,35 @@ export default function App() {
                       changeView('portfolio');
                     }}
                   >
-                    View a quick overview →
+                    {t('View a quick overview →')}
                   </a>
                 )}
               </div>
-              <button onClick={() => setHintVisible(false)} aria-label="Dismiss walking hint">
-                ×
+              <button onClick={() => setHintVisible(false)} aria-label={t('Dismiss walking hint')}>
+                <CloseIcon />
               </button>
             </div>
           )}
-          <div className="world-toolbar" aria-label="World controls">
-            <button aria-label="Zoom in" onClick={() => api.current?.zoom(1)}>
+          <div className="world-toolbar" aria-label={t('World controls')}>
+            <button aria-label={t('Zoom in')} onClick={() => api.current?.zoom(1)}>
               +
             </button>
-            <button aria-label="Zoom out" onClick={() => api.current?.zoom(-1)}>
+            <button aria-label={t('Zoom out')} onClick={() => api.current?.zoom(-1)}>
               −
             </button>
             <span />
-            <button aria-label="District overview" onClick={() => api.current?.reset()}>
+            <button aria-label={t('District overview')} onClick={() => api.current?.reset()}>
               ⌖
             </button>
             <button
-              aria-label={night ? 'Switch to daytime' : 'Switch to evening'}
+              aria-label={night ? t('Switch to daytime') : t('Switch to evening')}
               onClick={() => setNight(!night)}
               aria-pressed={night}
             >
               {night ? '☾' : '☼'}
             </button>
             <button
-              aria-label={sound ? 'Mute sound' : 'Enable sound'}
+              aria-label={sound ? t('Mute sound') : t('Enable sound')}
               aria-pressed={sound}
               onClick={() => setSound(api.current?.sound() ?? false)}
             >
@@ -340,33 +355,39 @@ export default function App() {
             <div className="movement-help">
               <span className="mouse-symbol" />
               <span>
-                <b>CLICK</b> to walk
+                <b>{t('CLICK')}</b>
+                {t('to walk')}
               </span>
               <i />
               <span>
-                <b>DRAG</b> to orbit
+                <b>{t('DRAG')}</b>
+                {t('to orbit')}
               </span>
               <i />
               <span>
-                <b>WASD</b> to wander
+                <b>{t('WASD')}</b>
+                {t('to wander')}
               </span>
             </div>
             <button className="destinations-button" onClick={() => setMapOpen(true)}>
-              <span>⌘</span> Destinations <span className="destination-key">04</span>
+              <span>⌘</span>
+              {t('Destinations')}
+              <span className="destination-key">04</span>
             </button>
             <button className="about-shortcut" onClick={() => openPanel('about')}>
-              Who made this place? <Arrow diagonal />
+              {t('Who made this place?')}
+              <Arrow diagonal />
             </button>
           </footer>
 
           {!ready && !failed && (
             <div className="loading-world">
               <Spark />
-              <span>CONNECTING TO NEON DISTRICT</span>
+              <span>{t('CONNECTING TO NEON DISTRICT')}</span>
               <h2>
-                A different world.
+                {t('A different world.')}
                 <br />
-                The same real work.
+                {t('The same real work.')}
               </h2>
               <div className="loading-line" />
             </div>
@@ -379,28 +400,29 @@ export default function App() {
               id="destinations"
               role="dialog"
               aria-modal="true"
-              aria-label="Destinations"
+              aria-label={t('Destinations')}
             >
               <div className="destination-sheet">
                 <div className="destination-heading">
                   <div>
-                    <span>CHOOSE YOUR NEXT STOP</span>
-                    <h2>Where to?</h2>
+                    <span>{t('CHOOSE YOUR NEXT STOP')}</span>
+                    <h2>{t('Where to?')}</h2>
                   </div>
                   {!failed && (
                     <button
                       className="round-ui"
                       onClick={() => setMapOpen(false)}
-                      aria-label="Close destinations"
+                      aria-label={t('Close destinations')}
                     >
-                      ×
+                      <CloseIcon />
                     </button>
                   )}
                 </div>
                 {failed && (
                   <p className="fallback-message">
-                    The 3D world couldn’t load in this browser. You can still explore every project
-                    below.
+                    {t(
+                      'The 3D world couldn’t load in this browser. You can still explore every project below.',
+                    )}
                   </p>
                 )}
                 <div className="destination-grid">
@@ -414,7 +436,7 @@ export default function App() {
                       }
                     >
                       <span className="destination-number">
-                        {p.number} {visited.includes(p.id) ? ' / DISCOVERED' : ''}
+                        {p.number} {visited.includes(p.id) ? t(' / DISCOVERED') : ''}
                       </span>
                       <span className={`mini-building mini-${p.id}`}>
                         <i />
@@ -424,7 +446,7 @@ export default function App() {
                       <strong>{p.name}</strong>
                       <small>{p.place}</small>
                       <span className="destination-action">
-                        {failed ? 'Read project' : 'Take me there'} <Arrow />
+                        {t('Read project')} <Arrow />
                       </span>
                     </button>
                   ))}
@@ -436,7 +458,8 @@ export default function App() {
                       openPanel('about');
                     }}
                   >
-                    About Emil <Arrow diagonal />
+                    {t('About Emil')}
+                    <Arrow diagonal />
                   </button>
                   <button
                     onClick={() => {
@@ -444,10 +467,12 @@ export default function App() {
                       openPanel('contact');
                     }}
                   >
-                    Let’s work together <Arrow diagonal />
+                    {t('Let’s work together')}
+                    <Arrow diagonal />
                   </button>
                   <a href={profile.github} target="_blank" rel="noreferrer">
-                    GitHub <Arrow diagonal />
+                    {t('GitHub')}
+                    <Arrow diagonal />
                   </a>
                 </div>
               </div>
@@ -470,17 +495,18 @@ export default function App() {
         <div className="dialog-shell">
           <div className="panel-nav">
             <button className="back-button" onClick={closePanel}>
-              ← {view === 'portfolio' ? 'Back to portfolio' : 'Back to exploring'}
+              ← {view === 'portfolio' ? t('Back to portfolio') : t('Back to exploring')}
             </button>
             <span>
               {activeProject
-                ? `FIELD NOTES / ${activeProject.number}`
+                ? t('FIELD NOTES / {0}', { '0': activeProject.number })
                 : panel === 'resume'
-                  ? 'EXPERIENCE / RÉSUMÉ'
-                  : 'THE HUMAN BEHIND THE WORLD'}
+                  ? t('EXPERIENCE / RÉSUMÉ')
+                  : t('THE HUMAN BEHIND THE WORLD')}
             </span>
-            <button className="close-button" aria-label="Close panel" onClick={closePanel}>
-              ×
+            <LanguageSwitch />
+            <button className="close-button" aria-label={t('Close panel')} onClick={closePanel}>
+              <CloseIcon />
             </button>
           </div>
           <div className="panel-scroll" ref={scroll}>
@@ -502,7 +528,7 @@ export default function App() {
                 }}
               >
                 <span>
-                  NEXT {view === 'portfolio' ? 'PROJECT' : 'DESTINATION'}
+                  {t('NEXT')} {t('PROJECT')}
                   <strong>
                     {projects[(projects.indexOf(activeProject) + 1) % projects.length].name}
                   </strong>
