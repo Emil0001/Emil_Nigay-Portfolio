@@ -10,7 +10,7 @@ Requires Node.js 22.18+; CI uses Node.js 24.
 npm ci
 npm run dev -- --port 5173
 ```
-
+- live https://emil-nigay-portfolio.vercel.app/
 - World: http://127.0.0.1:5173/
 - Portfolio: http://127.0.0.1:5173/?view=portfolio
 
