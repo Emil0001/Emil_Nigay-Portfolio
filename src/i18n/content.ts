@@ -77,7 +77,7 @@ const koreanProjects: Record<ProjectId, KoreanProject> = {
   },
   wiki: {
     place: '데이터 보관소',
-    category: '보안 · 프론트엔드 개발',
+    category: '보안 · 프론트엔드 및 백엔드 개발',
     role: '프론트엔드 웹 개발자',
     intro:
       '복잡한 보안 정보를 이해하고 대응할 수 있도록 돕는 웹 취약점 진단 플랫폼입니다. 진단 요청부터 결과 확인까지 이어지는 사용자 화면을 개발했습니다.',
@@ -93,9 +93,9 @@ const koreanProjects: Record<ProjectId, KoreanProject> = {
           '위험도 표시, 취약점 안내, 상세 진단 결과와 Chart.js 대시보드를 개발하여 기술적인 결과를 이해하기 쉽게 전달했습니다.',
       },
       {
-        title: '대기와 오류 상황까지 고려한 화면',
+        title: 'Java 백엔드 개발 및 REST API 연동',
         description:
-          '백엔드 API를 연동하고 비동기 데이터 처리, 로딩 상태, 오류 처리 및 렌더링 성능을 개선했습니다.',
+          'Java 백엔드 개발에 참여하고 REST API를 Vue.js 프론트엔드에 연동했습니다. 비동기 데이터 처리, 로딩 상태, 오류 처리 및 렌더링 성능을 개선했습니다.',
       },
     ],
     images: [
@@ -162,6 +162,7 @@ const koreanNotes: typeof projectNotes = {
       'URL 입력 및 실시간 진단 결과 조회',
       '위험도 표시 및 취약점 안내',
       '인터랙티브 보안 대시보드',
+      'Java 백엔드 개발 참여',
     ],
     outcome: '진단 흐름, API 데이터와 결과 보고 화면을 연결했습니다.',
   },

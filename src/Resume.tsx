@@ -77,7 +77,7 @@ export function ResumeContent() {
         <h3>{t('Technical skills')}</h3>
         <p>
           {t(
-            'React · Next.js · TypeScript · JavaScript · Vue.js · GraphQL · Apollo Client · REST APIs · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI & Gemini API integration · SSR · SEO · Git · Docker',
+            'React · Next.js · TypeScript · JavaScript · Vue.js · Java · GraphQL · Apollo Client · REST APIs · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI & Gemini API integration · SSR · SEO · Git · Docker',
           )}
         </p>
       </section>

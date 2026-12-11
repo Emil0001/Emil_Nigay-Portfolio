@@ -133,14 +133,14 @@ export const projects: Project[] = [
     number: '03',
     name: 'Wiki Security',
     place: 'The data vault',
-    category: 'CYBERSECURITY · FRONTEND',
+    category: 'CYBERSECURITY · FRONTEND & BACKEND',
     color: '#132e3d',
     ink: '#51f6ef',
     years: 'Jan 2024 — Dec 2024',
     role: 'Frontend Web Developer',
     intro:
       'Making complex security information easier to act on. I built interfaces for a web vulnerability assessment platform, from starting a scan to understanding the results.',
-    tags: ['Vue.js', 'Chart.js', 'REST APIs', 'JavaScript'],
+    tags: ['Vue.js', 'Java', 'Chart.js', 'REST APIs', 'JavaScript'],
     contributions: [
       {
         title: 'A clear scanning workflow',
@@ -153,9 +153,9 @@ export const projects: Project[] = [
           'Built risk-level indicators, vulnerability guidance, detailed results, and a Chart.js dashboard to make technical findings easier to understand.',
       },
       {
-        title: 'Handling the in-between states',
+        title: 'Java backend & REST API integration',
         description:
-          'Integrated backend APIs and improved asynchronous data handling, loading states, error handling, and rendering performance.',
+          'Contributed to the Java backend and integrated REST APIs into the Vue.js frontend. Improved asynchronous data handling, loading states, error handling, and rendering performance.',
       },
     ],
     images: [
@@ -227,6 +227,7 @@ export const projectSkills: { name: string; projects: ProjectId[] }[] = [
   { name: 'GraphQL', projects: ['fineteacher'] },
   { name: 'Apollo Client', projects: ['fineteacher'] },
   { name: 'Vue.js', projects: ['wiki'] },
+  { name: 'Java', projects: ['wiki'] },
   { name: 'PostgreSQL', projects: ['rinae'] },
   { name: 'Prisma', projects: ['rinae'] },
   { name: 'Node.js', projects: ['fineteacher'] },
@@ -265,6 +266,7 @@ export const projectNotes: Record<
       'URL submission & live scan results',
       'Risk indicators & vulnerability guidance',
       'Interactive security dashboards',
+      'Java backend contributions',
     ],
     outcome: 'Connected scanning workflows, API data, and actionable reporting.',
   },

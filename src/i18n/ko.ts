@@ -151,8 +151,8 @@
   Profile: '소개',
   'Project screenshots': '프로젝트 화면',
   'REAL WORK / DIFFERENT DIMENSIONS': '실제 프로젝트 / 새로운 차원의 경험',
-  'React · Next.js · TypeScript · JavaScript · Vue.js · GraphQL · Apollo Client · REST APIs · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI & Gemini API integration · SSR · SEO · Git · Docker':
-    'React · Next.js · TypeScript · JavaScript · Vue.js · GraphQL · Apollo Client · REST API · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI 및 Gemini API 연동 · SSR · SEO · Git · Docker',
+  'React · Next.js · TypeScript · JavaScript · Vue.js · Java · GraphQL · Apollo Client · REST APIs · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI & Gemini API integration · SSR · SEO · Git · Docker':
+    'React · Next.js · TypeScript · JavaScript · Vue.js · Java · GraphQL · Apollo Client · REST API · Node.js · NestJS · PostgreSQL · Prisma · Tailwind CSS · Styled Components · Chart.js · OpenAI 및 Gemini API 연동 · SSR · SEO · Git · Docker',
   'Read project': '프로젝트 보기',
   'Read the project story': '프로젝트 상세 보기',
   'Real projects. A different dimension.': '직접 만든 서비스, 새로운 방식의 소개.',
